@@ -162,3 +162,58 @@ img.lazy {
     background: #e9ecef;
     color: #495057;
 }
+
+/* ---------- Blog ---------- */
+.blog-header h1 {
+    color: #004098;
+}
+
+.blog-entry:last-child {
+    border-bottom: 0 !important;
+}
+
+.blog-entry-title a {
+    color: #212529;
+}
+
+.blog-entry-title a:hover,
+.blog-entry-title a:focus {
+    color: #004098;
+    text-decoration: none;
+}
+
+.blog-entry-date,
+.blog-post-meta {
+    white-space: nowrap;
+}
+
+.blog-post-content,
+.note-content {
+    line-height: 1.8;
+}
+
+.blog-post-content h2,
+.blog-post-content h3,
+.note-content h2,
+.note-content h3 {
+    margin-top: 2rem;
+}
+
+.blog-post-content pre,
+.note-content pre {
+    padding: 1rem;
+    overflow-x: auto;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: .25rem;
+}
+
+.blog-post-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.blog-post-nav-link {
+    max-width: 48%;
+}

@@ -2,6 +2,9 @@
 title: "Lecture 01: Foundations of Machine Learning"
 date: 2024-01-10
 summary: "Supervised learning, loss functions, and model evaluation."
+tags:
+  - machine-learning
+  - study-notes
 ---
 
 ## Overview

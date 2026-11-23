@@ -1,24 +1,24 @@
 title: "Hao Jiang"
 baseurl: ""
-url: ""
+url: "https://haohaha-11.github.io"
+timezone: Asia/Shanghai
 
 markdown: kramdown
 plugins:
   - jekyll-email-protect
+  - jekyll-feed
 
 collections:
   publications:
     output: false
   news:
     output: false
-  notes:
-    output: true
-    permalink: /notes/:path/
 
 defaults:
   - scope:
       path: ""
-      type: notes
+      type: posts
     values:
-      layout: note
-      navbar_name: Notes
+      layout: post
+      navbar_name: Blog
+      permalink: /blog/:year/:month/:day/:title/

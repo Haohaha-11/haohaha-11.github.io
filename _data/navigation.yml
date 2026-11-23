@@ -1,7 +1,7 @@
 pages:
 - name: Home
-  url: ./
+  url: /
 - name: Works
-  url: publications
-- name: Notes
-  url: notes
+  url: /publications
+- name: Blog
+  url: /blog/
