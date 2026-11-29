@@ -14,6 +14,7 @@ authors:
   - "Hao Chen"
   - "Cheng Jin"
   - "Liang-Jian Deng"
+role: "First author"
 status: submitted
 venue: "AAAI-26"
 abstract: >-

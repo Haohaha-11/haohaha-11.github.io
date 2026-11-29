@@ -1,0 +1,12 @@
+{% comment %}
+  "Seeking PhD" note shown under the portrait and contact icons (and under the
+  bio on narrow screens). The email goes through encode_email like the icons.
+{% endcomment %}
+{% assign p = site.data.profile %}
+{% if p.seeking %}
+<div class="seeking-note">
+  <p>🎓 <strong>{{ p.seeking }}</strong><br>{{ p.seeking_detail }}</p>
+  <p>💬 {{ p.seeking_contact }}</p>
+  <p>📮 <a href="mailto:{{ p.email | encode_email }}">{{ p.email | replace: '@', ' (at) ' }}</a></p>
+</div>
+{% endif %}

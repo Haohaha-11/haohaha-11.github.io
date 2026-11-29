@@ -1,0 +1,30 @@
+---
+layout: default
+title : Projects
+navbar_name: Projects
+---
+{% include widgets/works_tabs.html active="projects" %}
+
+<blockquote>
+    Open-source projects I build and maintain. More on my <a href="https://github.com/{{ site.data.profile.github }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>.
+</blockquote>
+
+<div class="row">
+    {% for project in site.data.projects %}
+    <div class="col-md-6 mb-3">
+        <div class="project-card h-100 p-3 bg-white shadow-sm rounded-sm d-flex flex-column">
+            <div class="d-flex align-items-center mb-1">
+                <h5 class="mb-0 mr-auto">
+                    <a class="project-name" href="https://github.com/{{ project.repo }}" target="_blank"><i class="fab fa-github"></i> {{ project.name }}</a>
+                </h5>
+                <a class="github-button" href="https://github.com/{{ project.repo }}" data-show-count="true" aria-label="Star {{ project.repo }} on GitHub">Star</a>
+            </div>
+            <p class="small text-muted mb-2">{{ project.desc }}</p>
+            <div class="mt-auto">
+                {% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
+                {% for link in project.links %}<a class="small ml-1" href="{{ link[1] }}" target="_blank">[{{ link[0] }}]</a>{% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>

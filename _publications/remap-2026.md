@@ -4,6 +4,7 @@ date: 2026-10-04
 submission_date: 2026-10-04
 selected: true
 order: 1
+role: "First author"
 status: preprint
 venue: "arXiv 2026"
 cover: /assets/images/publications/remap-2026.png

@@ -10,22 +10,40 @@ xiaohongshu: 5c540c05000000001a00c1e2
 resume: https://github.com/Haohaha-11/Resume-Haojiang/blob/main/main_en.pdf
 # twitter / linkedin / orcid / zhihu: add later
 
+# 名字下方的身份行（profile_card 的 positions）
+positions:
+  - >-
+    Undergraduate, Yingcai Honors College,
+    <a href="https://en.uestc.edu.cn/" target="_blank">UESTC</a>
+  - >-
+    Research Intern, HMI Lab, Peking University
+# 头像和联系图标下方的求学意向（窄屏时放在简介下方），见 widgets/seeking_note.html
+seeking: "Seeking PhD positions"
+seeking_detail: "Fall 2028, direct entry"
+seeking_contact: "Happy to chat about research ideas, PhD positions, or collaborations."
+
 # 术语用 <span class="term">，核心命题用 <span class="term term-key">（样式见 assets/css/global.css）
-short_bio: >-
-  I am a third-year undergraduate in Fundamental Science of Mathematics and Physics (AI) at
-  <a href="https://en.uestc.edu.cn/" target="_blank">UESTC</a>, Yingcai Honors College. I began by learning <span class="term">computational pathology</span> and
-  <span class="term">image compression</span> with
-  <a href="https://liangjiandeng.github.io/" target="_blank">Prof. Liang-Jian Deng</a>, where
-  <span class="term">AI for medicine</span> first gave me a feel for the idea that
-  <span class="term term-key">compression is intelligence</span>. I then became a research intern with
-  <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank">Prof. Shanghang Zhang</a> at
-  Peking University, learning <span class="term">multimodal large language models</span> and studying
-  <span class="term">thinking with latent visual memory</span>, which deepened my understanding of how
-  memory, a product of compression, is formed, what form it takes, and how it is accessed. Now I
-  continue to learn about <span class="term">memory for world models</span> and
-  <span class="term">spatial memory</span>, and keep exploring the thesis that
-  <span class="term term-key">compression is intelligence</span> through world models and
-  <span class="term">AI infrastructure</span>.
+# 结构参照常见学术主页：现状与导师 → 研究主线；求学意向与联系方式放在头像下方
+bio:
+  - >-
+    I am a third-year undergraduate in Fundamental Science of Mathematics and Physics (AI) at the
+    Yingcai Honors College,
+    <a href="https://en.uestc.edu.cn/" target="_blank">University of Electronic Science and Technology of China (UESTC)</a>.
+    I am currently a research intern in the HMI Lab at Peking University's School of Computer Science,
+    where I am honored to work under the guidance of
+    <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank">Prof. Shanghang Zhang</a>.
+    At UESTC, I have worked with
+    <a href="https://liangjiandeng.github.io/" target="_blank">Prof. Liang-Jian Deng</a>
+    since 2025 on <span class="term">computational pathology</span> and
+    <span class="term">image compression</span>.
+  - >-
+    My research centers on <strong>memory in multimodal models and world models</strong>:
+    what a model should keep from what it sees, and how it should get that back when it needs it.
+    I have worked on <span class="term">latent visual memory for multimodal reasoning</span> and
+    <span class="term">key-instance selection in whole-slide pathology images</span>, and I am now
+    studying <span class="term">memory for world models</span> and
+    <span class="term">spatial memory</span>. The thread running through all of them is a belief
+    I keep returning to: <span class="term term-key">compression is intelligence</span>.
 
 show_portrait: true
 portrait_url: assets/images/photos/avatar.jpg

@@ -1,0 +1,46 @@
+# Works → Projects page (projects.html). One entry per GitHub project, shown in
+# this order. repo = "owner/name" (drives the link and the live star button);
+# desc = one sentence; tags = short keywords (optional); links = extra links (optional).
+- name: ReMAP
+  repo: Haohaha-11/ReMAP
+  desc: >-
+    Official code for ReMAP: reasoning-time latent visual memory that keeps
+    multimodal reasoning grounded in what the model has seen.
+  tags: [Multimodal Reasoning, Visual Memory]
+  links:
+    Paper: https://arxiv.org/abs/2610.05097
+
+- name: PiVoT
+  repo: Haohaha-11/PiVoT
+  desc: >-
+    Point, don't paraphrase: a citation grounding and faithfulness verifier with
+    claim-level verdicts, verbatim quotes by construction, and a frozen benchmark.
+  tags: [LLM Evaluation, Citation Grounding]
+
+- name: research-agent-discipline
+  repo: Haohaha-11/research-agent-discipline
+  desc: >-
+    Three Codex skills for AI research: ask before building, verify coverage at
+    handoff, and keep experiment code reviewable.
+  tags: [AI Agents, Research Workflow]
+
+- name: Draw-in-Win
+  repo: Haohaha-11/Draw-in-Win
+  desc: >-
+    Publication-ready scientific visualization recipes for mathematical
+    modeling, research, and data analysis.
+  tags: [Visualization, Matplotlib]
+
+- name: gomoku-lab
+  repo: Haohaha-11/gomoku-lab
+  desc: >-
+    Gomoku game-tree search in Python (minimax and alpha-beta pruning) with an
+    ink-wash style web board.
+  tags: [Game AI, Search]
+
+- name: ForBeats
+  repo: Haohaha-11/ForBeats
+  desc: >-
+    A reviewable beat-making pipeline for FL Studio, with course references and
+    project templates.
+  tags: [Music, Hip-hop]

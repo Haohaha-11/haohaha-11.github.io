@@ -1,0 +1,12 @@
+{% comment %}
+  Sub-navigation shared by the two halves of "Works": Papers (/publications) and
+  Projects (/projects). include.active: "papers" or "projects".
+{% endcomment %}
+<ul class="nav nav-pills works-tabs mt-2 mb-3">
+    <li class="nav-item">
+        <a class="nav-link {% if include.active == 'papers' %}active{% endif %}" href="{{ '/publications' | relative_url }}"><i class="fas fa-file-alt"></i> Papers</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if include.active == 'projects' %}active{% endif %}" href="{{ '/projects' | relative_url }}"><i class="fab fa-github"></i> Projects</a>
+    </li>
+</ul>

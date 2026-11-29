@@ -217,3 +217,179 @@ img.lazy {
 .blog-post-nav-link {
     max-width: 48%;
 }
+
+/* ---------- Sky background (fixed layer behind everything) ----------
+   A fixed pseudo-element instead of background-attachment: fixed, which
+   iOS Safari ignores. Cards keep a light frosted-glass look on top of it. */
+body.bg-light {
+    background-color: #f3f6fa !important;
+}
+
+/* The image is faded into a near-white base so it reads as atmosphere, not a
+   blue wall; tune --sky-opacity to taste. */
+body {
+    --sky-opacity: .42;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: url('/assets/images/bg/sky-bg.jpg') center bottom / cover no-repeat;
+    opacity: var(--sky-opacity);
+    filter: saturate(.8);
+}
+
+@media (max-width: 767.98px) {
+    body::before {
+        background-image: url('/assets/images/bg/sky-bg-sm.jpg');
+    }
+}
+
+.bg-white {
+    background-color: rgba(255, 255, 255, .94) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.navbar.bg-light {
+    background-color: rgba(255, 255, 255, .88) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.footer .text-muted {
+    color: #3d4f63 !important;
+}
+
+/* ---------- "Seeking PhD" note under the portrait and icons ---------- */
+.seeking-note {
+    max-width: 200px;
+    margin: 1rem auto 0;
+    text-align: left;
+    font-size: .82rem;
+    line-height: 1.45;
+    color: #495057;
+}
+
+/* hanging indent: wrapped lines align with the text after the emoji */
+.seeking-note p {
+    margin-bottom: .45rem;
+    padding-left: 1.45em;
+    text-indent: -1.45em;
+}
+
+.seeking-note strong {
+    color: #004098;
+}
+
+.seeking-note a {
+    word-break: break-word;
+}
+
+.d-md-none .seeking-note {
+    max-width: none;
+    margin: .8rem 0 0;
+}
+
+.text-profile-bio {
+    line-height: 1.7;
+}
+
+/* ---------- Research Interests card ---------- */
+.research-interests {
+    padding: .7rem 1rem .6rem 2.2rem;
+}
+
+.research-interests li {
+    padding: .2rem 0;
+    line-height: 1.6;
+}
+
+.interest-topic {
+    font-weight: 700;
+    color: #004098;
+}
+
+/* ---------- Author-role badge next to the venue badge ---------- */
+.pub-badge-role {
+    background: #fff4d6;
+    color: #8a5a00;
+}
+
+/* ---------- Works sub-tabs: Papers | Projects ---------- */
+.works-tabs .nav-link {
+    background: rgba(255, 255, 255, .75);
+    color: #004098;
+    margin-right: .5rem;
+}
+
+.works-tabs .nav-link.active {
+    background: #004098;
+    color: #fff;
+}
+
+/* ---------- Projects page ---------- */
+.project-name {
+    color: #212529;
+}
+
+.project-name:hover,
+.project-name:focus {
+    color: #004098;
+    text-decoration: none;
+}
+
+.project-tag {
+    display: inline-block;
+    font-size: .72rem;
+    color: #004098;
+    background: rgba(0, 64, 152, .07);
+    border-radius: 999px;
+    padding: .05rem .55rem;
+    margin: 0 .3rem .25rem 0;
+}
+
+/* ---------- Text that would otherwise sit directly on the sky ---------- */
+.footer {
+    margin-top: 1rem;
+    background: rgba(255, 255, 255, .72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.footer .row {
+    margin-top: .75rem !important;
+    margin-bottom: .75rem !important;
+}
+
+.blog-header {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem !important;
+    background: rgba(255, 255, 255, .82);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-radius: .25rem;
+}
+
+.blog-header p {
+    margin-bottom: 0;
+}
+
+.year-heading {
+    display: inline-block;
+    padding: .1rem .9rem;
+    background: rgba(255, 255, 255, .82);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-radius: .25rem;
+}
+
+#navbar-year {
+    padding: .25rem;
+    background: rgba(255, 255, 255, .82);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-radius: .25rem;
+}

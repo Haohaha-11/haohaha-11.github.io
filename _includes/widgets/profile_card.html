@@ -15,12 +15,14 @@
               {% endif %}
             </p>
             {% endif %}
-            <p class="text-profile-bio">
-              {{ site.data.profile.short_bio }}
-            </p>
+            {% assign p = site.data.profile %}
+            {% for paragraph in p.bio %}
+            <p class="text-profile-bio">{{ paragraph }}</p>
+            {% endfor %}
             <!-- 窄屏下头像列隐藏，联系方式图标改放在简介下方 -->
             <div class="d-md-none">
               {% include widgets/social_icons.html align="start" %}
+              {% include widgets/seeking_note.html %}
             </div>
           </div>
           {% if site.data.profile.show_portrait %}
@@ -36,6 +38,7 @@
               >
             </figure>
             {% include widgets/social_icons.html %}
+            {% include widgets/seeking_note.html %}
           </div>
           {% endif %}
         </div>

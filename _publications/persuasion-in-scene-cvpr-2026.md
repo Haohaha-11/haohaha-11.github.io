@@ -12,6 +12,7 @@ authors:
   - "Yaosong Du"
   - "Dake Shen"
   - "et al."
+role: "Co-first author"
 status: submitted
 venue: "CVPR 2026"
 abstract: >-

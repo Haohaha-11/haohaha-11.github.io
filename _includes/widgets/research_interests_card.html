@@ -1,0 +1,11 @@
+{% comment %}
+  Research Interests: bold topic + one sentence each (data: _data/research.yml → interests).
+{% endcomment %}
+<div class="my-3 bg-white shadow-sm rounded-sm">
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-compass"></i> Research Interests</h6>
+    <ul class="research-interests mb-0">
+        {% for item in site.data.research.interests %}
+        <li><span class="interest-topic">{{ item.name }}:</span> {{ item.desc }}</li>
+        {% endfor %}
+    </ul>
+</div>

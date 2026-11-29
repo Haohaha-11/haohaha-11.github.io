@@ -3,5 +3,7 @@ pages:
   url: /
 - name: Works
   url: /publications
+- name: Projects
+  url: /projects
 - name: Blog
   url: /blog/
