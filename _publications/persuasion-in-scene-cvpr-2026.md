@@ -15,8 +15,8 @@ authors:
   - "Dake Shen"
   - "et al."
 role: "Co-first author"
-status: submitted
-venue: "CVPR 2026"
+status: preprint
+venue: "Preprint"
 abstract: >-
   A multi-agent typographic jailbreak framework that coordinates PROMPTER,
   PAINTER, and GUIDER teams to construct scenario-grounded visual-text prompts

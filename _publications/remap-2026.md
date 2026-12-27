@@ -6,13 +6,13 @@ short: "ReMAP"
 fold_focus: 9
 selected: true
 order: 1
-role: "First author"
-status: preprint
-venue: "arXiv 2026"
+role: "Co-first author"
+status: accepted
+venue: "ICLR 2027 Poster"
 cover: /assets/images/publications/remap-2026.png
 authors:
-  - "Hao Jiang"
-  - "Zhanyu Guo"
+  - "Hao Jiang*"
+  - "Zhanyu Guo*"
   - "Chenwei Wu"
   - "Yichen Guo"
   - "Qizhe Zhang"

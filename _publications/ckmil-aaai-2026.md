@@ -17,8 +17,8 @@ authors:
   - "Cheng Jin"
   - "Liang-Jian Deng"
 role: "First author"
-status: submitted
-venue: "AAAI-26"
+status: preprint
+venue: "Preprint"
 abstract: >-
   A cascaded key-instance attention framework for whole slide image analysis
   that preserves sparse diagnostic signals while efficiently modeling global
