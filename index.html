@@ -13,12 +13,6 @@ num_selected: 10
     {% endif %}
 {% endif %}
 
-{% if site.data.display.homepage.show_experience %}
-{% include widgets/experience_card.html %}
-{% endif %}
-
-{% include widgets/research_interests_card.html %}
-
 {% if site.data.display.homepage.show_selected_publications %}
     {% comment %} 按贡献排序：front matter 里的 order 越小越靠前，没有 order 的排最后 {% endcomment %}
     {% assign pubs = site.publications | where: "selected", true | sort: "order", "last" %}
@@ -27,6 +21,12 @@ num_selected: 10
         publications=pubs
         title='<i class="fas fa-star"></i> Selected Works'
     %}
+{% endif %}
+
+{% include widgets/research_interests_card.html %}
+
+{% if site.data.display.homepage.show_experience %}
+{% include widgets/experience_card.html %}
 {% endif %}
 
 {% include widgets/reflection_card.html %}

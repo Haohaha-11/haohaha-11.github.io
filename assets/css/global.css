@@ -165,13 +165,13 @@ img.lazy {
     display: inline-block;
     font-size: .75rem;
     font-weight: 700;
-    border-radius: 999px;
-    padding: .1rem .6rem;
+    border-radius: 0;
+    padding: .1rem .5rem;
 }
 
 .pub-badge-accepted {
-    background: var(--accent);
-    color: #fff;
+    background: rgba(200, 100, 63, .2);
+    color: #96401f;
 }
 
 .pub-badge-preprint {
@@ -393,8 +393,8 @@ body::after {
 
 /* ---------- Author-role badge next to the venue badge ---------- */
 .pub-badge-role {
-    background: var(--ink);
-    color: #fff;
+    background: rgba(31, 27, 25, .07);
+    color: #57504b;
 }
 
 /* ---------- Works sub-tabs: Papers | Projects ---------- */
@@ -425,7 +425,7 @@ body::after {
     font-size: .72rem;
     color: var(--accent);
     background: rgba(196, 98, 62, .07);
-    border-radius: 999px;
+    border-radius: 0;
     padding: .05rem .55rem;
     margin: 0 .3rem .25rem 0;
 }
