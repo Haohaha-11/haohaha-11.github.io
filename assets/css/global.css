@@ -65,10 +65,6 @@ h1, h2, h3, h4, h5, h6,
 }
 
 img.lazy {
-    background-image: url('images/loading.gif');
-    background-repeat: no-repeat;
-    background-position: 50% 50%;
-    background-size: 50px 50px;
     min-height: 80px;
 }
 
@@ -287,9 +283,53 @@ body::before {
     }
 }
 
-/* No blur here: koi stay faintly visible as they pass behind the cards. */
+/* No cards: one column of mist sits between the sky and the text. It thins out
+   sideways, so the page melts into the sky and koi fade as they swim in. */
+body {
+    --half: 50vw;
+    --mist: 255, 251, 246;
+}
+
+@media (min-width: 768px) {
+    body { --half: 360px; }
+}
+
+@media (min-width: 992px) {
+    body { --half: 480px; }
+}
+
+@media (min-width: 1200px) {
+    body { --half: 555px; }
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+        rgba(var(--mist), 0) calc(50% - var(--half) - 260px),
+        rgba(var(--mist), .1) calc(50% - var(--half) - 200px),
+        rgba(var(--mist), .34) calc(50% - var(--half) - 130px),
+        rgba(var(--mist), .64) calc(50% - var(--half) - 60px),
+        rgba(var(--mist), .82) calc(50% - var(--half) + 5px),
+        rgba(var(--mist), .9) calc(50% - var(--half) + 90px),
+        rgba(var(--mist), .9) calc(50% + var(--half) - 90px),
+        rgba(var(--mist), .82) calc(50% + var(--half) - 5px),
+        rgba(var(--mist), .64) calc(50% + var(--half) + 60px),
+        rgba(var(--mist), .34) calc(50% + var(--half) + 130px),
+        rgba(var(--mist), .1) calc(50% + var(--half) + 200px),
+        rgba(var(--mist), 0) calc(50% + var(--half) + 260px));
+}
+
 .bg-white {
-    background-color: rgba(255, 254, 252, .87) !important;
+    background-color: transparent !important;
+}
+
+.container .bg-white,
+.container .shadow-sm {
+    box-shadow: none !important;
 }
 
 .navbar.bg-light {
@@ -462,16 +502,21 @@ blockquote {
     border-radius: .25rem;
 }
 
-/* ---------- Folded works strip ---------- */
+/* ---------- Folded works strip (paper concertina) ---------- */
 .works-fold {
-    padding: 1rem 1rem .8rem;
-    border-bottom: 1px solid #dee2e6;
+    padding: 1.4rem 1rem 1rem;
 }
 
 .fold-row {
+    position: relative;
     display: flex;
-    gap: 3px;
-    height: 190px;
+    height: 200px;
+}
+
+.is-3d .fold-row {
+    display: block;
+    perspective: 1100px;
+    perspective-origin: 50% 42%;
 }
 
 .fold-strip {
@@ -481,13 +526,32 @@ blockquote {
     padding: 0;
     overflow: hidden;
     border: 0;
-    background: #efe7e0;
+    background: #f3ebe3;
     cursor: pointer;
-    transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1);
 }
 
-.fold-strip.is-open {
-    flex-grow: 6;
+.is-3d .fold-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transform-origin: 0 50%;
+    will-change: transform, width;
+}
+
+/* light falls from the left: one side of each fold is shaded, creases catch it */
+.fold-strip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, calc(var(--crease, 0) * .75)), rgba(255, 255, 255, 0) 7px, rgba(31, 27, 25, 0) calc(100% - 16px), rgba(31, 27, 25, calc(var(--crease, 0) * .3))),
+        rgba(46, 30, 22, var(--shade, 0));
+}
+
+.fold-strip:not(.is-open):hover::after {
+    background: rgba(255, 240, 228, .16);
 }
 
 .fold-media {
@@ -510,10 +574,20 @@ blockquote {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% var(--align, center);
+    transform: scale(var(--zoom, 1));
+    transform-origin: var(--focus) 100%;
+    transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.is-open .fold-media img,
+.is-open .fold-media video {
+    transform: none;
 }
 
 .fold-label {
     position: absolute;
+    z-index: 1;
     left: 8px;
     bottom: 8px;
     padding: 3px 7px;
@@ -536,17 +610,42 @@ blockquote {
     background: var(--accent);
 }
 
-.fold-caption {
+.fold-foot {
     display: flex;
     justify-content: space-between;
-    gap: .2rem 1.5rem;
-    margin: .7rem 0 0;
-    min-height: 1.5rem;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-top: .9rem;
+}
+
+.fold-caption {
+    margin: 0;
 }
 
 .fold-caption span {
-    flex: none;
+    margin-left: .6rem;
     color: #5d544f;
+}
+
+.fold-steps {
+    display: flex;
+    flex: none;
+    gap: .4rem;
+}
+
+.fold-steps button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--accent-bright);
+    border-radius: 50%;
+    background: none;
+    color: var(--accent);
+    font-size: .85rem;
+}
+
+.fold-steps button:hover {
+    background: var(--accent);
+    color: #fff;
 }
 
 .work-anchor {
@@ -559,13 +658,18 @@ blockquote {
         height: 170px;
     }
 
-    .fold-strip {
-        min-width: 22px;
+    .fold-strip:not(.is-open) .fold-label {
+        padding: 6px 1px;
+        font-size: .7rem;
     }
 
     .fold-caption {
-        flex-direction: column;
         min-height: 5rem;
+    }
+
+    .fold-caption span {
+        display: block;
+        margin-left: 0;
     }
 }
 
@@ -580,8 +684,9 @@ blockquote {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .fold-strip,
-    .fold-media {
+    .fold-media,
+    .fold-media img,
+    .fold-media video {
         transition: none;
     }
 }
@@ -601,4 +706,85 @@ blockquote {
     position: static;
     padding: 1rem;
     background: transparent !important;
+}
+
+/* ---------- One continuous page instead of stacked cards ---------- */
+.container .bg-white {
+    margin-top: 2.6rem !important;
+    margin-bottom: 0 !important;
+}
+
+.container > .row:first-child .bg-white {
+    margin-top: 0 !important;
+}
+
+.container .bg-white .card-body {
+    padding: 0 1rem !important;
+}
+
+.container > .row:first-child .bg-white .card-body {
+    padding-top: 1.6rem !important;
+}
+
+.container > .row.mt-3 {
+    margin-top: 0 !important;
+}
+
+.container .bg-white .card-body .mx-2 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.container .border-bottom,
+.container .border-top {
+    border-color: rgba(31, 27, 25, .13) !important;
+}
+
+.container .bg-white > h6.border-bottom {
+    padding-bottom: .6rem !important;
+}
+
+.publication-last,
+.container .bg-white > .d-md-block:last-of-type .border-bottom {
+    border-bottom: 0 !important;
+}
+
+/* The top bar has no edge either: text dissolves as it scrolls under it. */
+.navbar.bg-light {
+    background: none !important;
+    box-shadow: none !important;
+    opacity: 1;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -26px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+        rgba(var(--mist), 0) calc(50% - var(--half) - 130px),
+        rgba(var(--mist), .9) calc(50% - var(--half)),
+        rgba(var(--mist), .9) calc(50% + var(--half)),
+        rgba(var(--mist), 0) calc(50% + var(--half) + 130px));
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    -webkit-mask-image: linear-gradient(#000 58%, transparent);
+    mask-image: linear-gradient(#000 58%, transparent);
+}
+
+.footer,
+.blog-header,
+.year-heading,
+#navbar-year,
+blockquote {
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.footer {
+    margin-top: 3rem;
 }
