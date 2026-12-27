@@ -299,7 +299,7 @@ body {
 }
 
 @media (min-width: 1200px) {
-    body { --half: 555px; }
+    body { --half: min(41vw, 740px); }
 }
 
 body::after {
@@ -344,7 +344,7 @@ body::after {
 
 /* ---------- "Seeking PhD" note under the portrait and icons ---------- */
 .seeking-note {
-    max-width: 200px;
+    max-width: 13rem;
     margin: 1rem auto 0;
     text-align: left;
     font-size: .82rem;
@@ -510,7 +510,7 @@ blockquote {
 .fold-row {
     position: relative;
     display: flex;
-    height: 200px;
+    height: 13.5rem;
 }
 
 .is-3d .fold-row {
@@ -634,8 +634,8 @@ blockquote {
 }
 
 .fold-steps button {
-    width: 34px;
-    height: 34px;
+    width: 2.2rem;
+    height: 2.2rem;
     border: 1px solid var(--accent-bright);
     border-radius: 50%;
     background: none;
@@ -787,4 +787,49 @@ blockquote {
 
 .footer {
     margin-top: 3rem;
+}
+
+/* ---------- Page width and type scale ----------
+   Everything is in rem, so the whole page grows with the window: about 17.5px
+   text on a 1440 laptop, 20px on 1920 and wider. */
+html {
+    font-size: clamp(16.5px, 10px + .52vw, 21px);
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: min(82vw, 1480px);
+    }
+}
+
+.small,
+small {
+    font-size: .88rem;
+}
+
+.h1 small {
+    font-size: 80%;
+}
+
+.seeking-note {
+    font-size: .9rem;
+}
+
+.pub-badge,
+.project-tag {
+    font-size: .82rem;
+}
+
+.figure-img {
+    height: 17.5rem !important;
+}
+
+.social-icon {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+.social-icon img {
+    width: 1.2rem;
+    height: 1.2rem;
 }
