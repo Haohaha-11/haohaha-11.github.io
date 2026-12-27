@@ -867,3 +867,108 @@ html:not([data-lang="zh"]) .l-zh {
         margin: 0 0 0 .8rem;
     }
 }
+
+/* ---------- Intro: the question first, then the work ---------- */
+.lead-question {
+    max-width: 34em;
+    margin: 1.5rem 0 1.1rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-wrap: balance;
+}
+
+.contact-links a {
+    display: inline-block;
+    margin: 0 1.1rem .3rem 0;
+    font-weight: 700;
+}
+
+/* ---------- News: date first, so the eye does not cross the page ---------- */
+.news-row {
+    display: flex;
+    padding: .28rem 0;
+}
+
+.news-row time {
+    flex: 0 0 5.2rem;
+    color: #6b625c;
+    font-variant-numeric: tabular-nums;
+}
+
+.news-more summary {
+    display: inline-block;
+    padding: .28rem 0;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.news-more summary::after {
+    content: " +";
+}
+
+.news-more[open] summary::after {
+    content: " \2212";
+}
+
+/* ---------- Works without a full entry on the home page ---------- */
+.work-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: .7rem 1rem;
+}
+
+.work-row-title {
+    flex: 1 1 26rem;
+    margin-right: 1.5rem;
+    color: var(--ink);
+}
+
+.work-row-title:hover {
+    color: var(--accent);
+}
+
+.work-row p {
+    margin: .15rem 0 !important;
+}
+
+/* ---------- Research threads ---------- */
+.thread h5 {
+    font-size: 1.08rem;
+    color: var(--accent);
+}
+
+.thread p {
+    margin-bottom: .35rem;
+}
+
+.thread-works a {
+    font-weight: 700;
+}
+
+.beyond {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .45rem 1.6rem;
+}
+
+.beyond dd {
+    margin: 0;
+}
+
+@media (max-width: 575.98px) {
+    .beyond {
+        grid-template-columns: 1fr;
+        gap: .1rem;
+    }
+
+    .beyond dd {
+        margin-bottom: .6rem;
+    }
+
+    .lead-question {
+        font-size: 1.25rem;
+    }
+}

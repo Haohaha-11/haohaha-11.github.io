@@ -1,89 +1,43 @@
-# Homepage "Reflection" card: one paragraph on how my view of compression grew
-# (abstraction → selection → utilization → intelligence).
-# Also feeds the "Current Learning" and "Other Projects" cards below it.
-reflection: >-
-  Looking back, my projects keep circling one question: what should a model keep
-  from what it sees, and how should it get that back when it needs it? In my first
-  year, watching <span class="term">convolutional networks</span> turn images, layer
-  by layer, into <span class="term">abstract features</span> made me realize that
-  neural networks are, at heart, a form of compression. Studying pathology image
-  analysis and compression with
-  <a href="https://liangjiandeng.github.io/" target="_blank">Prof. Liang-Jian Deng</a>,
-  I saw through <span class="term">attention mechanisms</span> that compression is
-  less about making information smaller than about deciding what to keep, which
-  lifted my understanding to the level of <span class="term">selection</span>.
-  Working on <span class="term">thinking with latent visual memory</span>, I had to
-  select, compress, and use the compressed memory well, all at the same time. Now,
-  in the <span class="term">spatial memory</span> and
-  <span class="term">memory world model</span> projects, I meet the same idea again:
-  in <span class="term">abstract cognitive maps</span> from cognitive science, in
-  <span class="term">Kimi K3's KDA</span> (Kimi Delta Attention), which compresses an
-  ever-growing context into a <span class="term">fixed-size linear state</span>, and
-  in <span class="term">DeepSeek</span>, which compresses attention, the KV cache,
-  and layers at once. Together they point me to a
-  <span class="term">path beyond scale</span>: not only making models bigger, but
-  teaching them to compress better. This is what I mean by
-  <span class="term term-key">compression is intelligence</span>, and it is the
-  direction I hope to pursue in my PhD.
-
-reflection_zh: '回头看，我的项目一直绕着同一个问题：模型该从看到的东西里留下什么，需要时又怎么取回来。大一时，看着<span class="term">卷积网络</span>把图像一层层变成<span class="term">抽象特征</span>，我意识到神经网络本质上就是一种压缩。后来跟着<a href="https://liangjiandeng.github.io/" target="_blank">邓良剑</a>老师做病理图像的分析和压缩，<span class="term">注意力机制</span>让我明白，压缩的关键不在变小，而在决定留下什么，我对它的理解也到了<span class="term">选择</span>这一层。做<span class="term">潜在视觉记忆</span>时，选择、压缩、用好压缩后的记忆，三件事要同时做到。现在做<span class="term">空间记忆</span>和<span class="term">记忆世界模型</span>，我又遇到了同一个想法：认知科学里有<span class="term">抽象认知地图</span>；<span class="term">Kimi K3 的 KDA</span> 把不断变长的上下文压进<span class="term">固定大小的线性状态</span>；<span class="term">DeepSeek</span> 同时压缩注意力、KV cache 和层。它们一起指向<span class="term">规模之外的一条路</span>：除了把模型做大，还要教会它更好地压缩。这就是我说的<span class="term term-key">压缩即智能</span>，也是我读博想走的方向。'
-
-# "Research Interests" card (bold topic + one sentence each), shown
-# above Selected Works. name = topic; desc = what I work on within it.
-interests:
-  - name: Memory for World Models
+# "Research" card: three threads, each with the works that back it (links jump to the entry above),
+# then one paragraph on how the idea of compression grew. _zh fields are the Chinese version.
+threads:
+  - name: Memory for world models
     name_zh: 世界模型的记忆
-    desc_zh: 长时程世界模型该记住什么，用潜在、空间还是显式的形式来记，又怎么取回来，让生成和过去保持一致。
-    desc: >-
-      What a long-horizon world model should remember, in what form (latent,
-      spatial, or explicit), and how to retrieve it so that generation stays
-      consistent with the past.
-  - name: Multimodal Reasoning with Visual Memory
-    name_zh: 带视觉记忆的多模态推理
-    desc_zh: 用潜在视觉记忆和学出来的回看策略，让推理始终扎根于模型看到的内容。
-    desc: >-
-      Keeping reasoning grounded in what the model has seen, with latent visual
-      memories and learned policies that decide when to look back.
-  - name: Efficient Long-Context Architectures
-    name_zh: 高效长上下文架构
-    desc_zh: 线性注意力和 KV cache 压缩是压缩的具体实践，从模型设计一直做到 AI Infra。
-    desc: >-
-      Linear attention and KV-cache compression as practical forms of
-      compression, from model design down to AI infrastructure.
+    desc: What a long-horizon world model should remember, in what form, and how to bring it back so that the world stays consistent.
+    desc_zh: 长时程世界模型该记住什么，用什么形式记，又怎么取回来，让生成的世界前后一致。
+    works: '<a href="#work-phystory">PhyStory</a>, <a href="#work-lotustea-bench">LotusTea-Bench</a>'
+  - name: Visual memory for reasoning
+    name_zh: 推理中的视觉记忆
+    desc: Keeping long multimodal reasoning grounded in the image, with latent memories and a learned policy for when to look back.
+    desc_zh: 用潜在记忆和学出来的回看策略，让多模态长推理始终扎根于图像。
+    works: '<a href="#work-remap">ReMAP</a>'
+  - name: Selection and compression
+    name_zh: 选择与压缩
+    desc: Finding the few pieces that matter, from key patches in pathology slides to linear attention and KV-cache compression, which I am studying now.
+    desc_zh: 找出真正要紧的那一小部分，从病理切片里的关键图块，到我正在学的线性注意力和 KV cache 压缩。
+    works: '<a href="#work-ckmil">CKMIL</a>'
 
-# "Current Learning" card, shown right after Reflection: a short list.
-# name = topic; note (optional, may hold links) = where I'm learning it from.
-current_learning:
-  - name: World engines and memory world models
-    name_zh: 世界引擎与记忆世界模型
-    note_zh: '跟随<a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank">仉尚航</a>老师'
-    note: >-
-      with <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank">Prof. Shanghang Zhang</a>
-  - name: Spatial memory
-    name_zh: 空间记忆
-    note_zh: '李飞飞团队的系列工作，如 <a href="https://arxiv.org/abs/2602.07055" target="_blank">Theory of Space</a>'
-    note: >-
-      Fei-Fei Li's line of work, e.g.
-      <a href="https://arxiv.org/abs/2602.07055" target="_blank">Theory of Space</a>
-  - name: AI infrastructure
-    name_zh: AI Infra
-    note_zh: '<a href="https://huggingface.co/deepseek-ai" target="_blank">DeepSeek</a>、<a href="https://huggingface.co/moonshotai" target="_blank">Kimi</a> 和 <a href="https://huggingface.co/Qwen" target="_blank">Qwen</a> 的技术报告'
-    note: >-
-      technical reports from
-      <a href="https://huggingface.co/deepseek-ai" target="_blank">DeepSeek</a>,
-      <a href="https://huggingface.co/moonshotai" target="_blank">Kimi</a>, and
-      <a href="https://huggingface.co/Qwen" target="_blank">Qwen</a>
-  - name: The position of language in human–AI interaction
-    name_zh: 语言在人机交互中的位置
+reflection: >-
+  In my first year, <span class="term">convolutional networks</span> showed me that a neural network is, at heart, a form of compression.
+  Pathology images and <span class="term">attention</span> taught me that compressing well means deciding what to keep.
+  Latent visual memory then asked me to select, compress, and use the memory, all at the same time.
+  I now meet the same idea in <span class="term">cognitive maps</span> from cognitive science, in <span class="term">Kimi K3's KDA</span>, which folds an ever-growing context
+  into a fixed-size state, and in <span class="term">DeepSeek</span>, which compresses attention, the KV cache, and layers at once.
+  Together they point to a <span class="term">path beyond scale</span>: not only making models bigger, but teaching them to compress better.
+  That is the direction I hope to pursue in my PhD.
+reflection_zh: '大一时，<span class="term">卷积网络</span>让我意识到，神经网络本质上就是一种压缩。病理图像和<span class="term">注意力机制</span>又让我明白，压缩得好，关键在决定留下什么。到了潜在视觉记忆，选择、压缩、用好记忆，三件事要同时做到。现在我在别处也不断遇到同一个想法：认知科学里的<span class="term">认知地图</span>；<span class="term">Kimi K3 的 KDA</span>，把不断变长的上下文压进固定大小的状态；还有 <span class="term">DeepSeek</span>，同时压缩注意力、KV cache 和层。它们一起指向<span class="term">规模之外的一条路</span>：除了把模型做大，还要教会它更好地压缩。这是我读博想走的方向。'
 
-# "Other" card at the bottom of the homepage: short paragraphs, one per entry.
-other:
-  - >-
-    I have also spent some time learning <span class="term">online learning</span>,
-    <span class="term">unified models</span>, and <span class="term">agent memory</span>.
-    Always happy to chat~
-  - >-
-    I love hip-hop culture and rap.
-other_zh:
-  - '也花时间学过<span class="term">在线学习</span>、<span class="term">统一模型</span>和<span class="term">智能体记忆</span>，随时欢迎来聊～'
-  - '喜欢嘻哈文化和说唱。'
+# "Beyond papers" card: label + text
+beyond:
+  - name: Learning
+    name_zh: 正在学
+    text: 'Spatial memory, starting from <a href="https://arxiv.org/abs/2602.07055" target="_blank">Theory of Space</a>. AI infrastructure, from the technical reports of <a href="https://huggingface.co/deepseek-ai" target="_blank">DeepSeek</a>, <a href="https://huggingface.co/moonshotai" target="_blank">Kimi</a>, and <a href="https://huggingface.co/Qwen" target="_blank">Qwen</a>. The position of language in human–AI interaction.'
+    text_zh: '空间记忆，从 <a href="https://arxiv.org/abs/2602.07055" target="_blank">Theory of Space</a> 读起；AI Infra，读 <a href="https://huggingface.co/deepseek-ai" target="_blank">DeepSeek</a>、<a href="https://huggingface.co/moonshotai" target="_blank">Kimi</a> 和 <a href="https://huggingface.co/Qwen" target="_blank">Qwen</a> 的技术报告；语言在人机交互中的位置。'
+  - name: Also explored
+    name_zh: 也学过
+    text: Online learning, unified models, and agent memory. Always happy to chat.
+    text_zh: 在线学习、统一模型和智能体记忆，随时欢迎来聊。
+  - name: Off work
+    name_zh: 工作之外
+    text: Hip-hop culture and rap.
+    text_zh: 嘻哈文化和说唱。

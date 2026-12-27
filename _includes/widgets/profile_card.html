@@ -16,13 +16,14 @@
             </p>
             {% endif %}
             {% assign p = site.data.profile %}
+            <p class="lead-question">{% include t.html en=p.lead zh=p.lead_zh %}</p>
             {% for paragraph in p.bio %}
             {% assign paragraph_zh = p.bio_zh[forloop.index0] %}
             <p class="text-profile-bio">{% include t.html en=paragraph zh=paragraph_zh %}</p>
             {% endfor %}
-            <!-- 窄屏下头像列隐藏，联系方式图标改放在简介下方 -->
+            {% include widgets/contact_links.html %}
+            <!-- 窄屏下头像列隐藏，求学意向改放在这里 -->
             <div class="d-md-none">
-              {% include widgets/social_icons.html align="start" %}
               {% include widgets/seeking_note.html %}
             </div>
           </div>
@@ -38,7 +39,6 @@
                 title="{{ site.data.profile.portrait_caption }}"
               >
             </figure>
-            {% include widgets/social_icons.html %}
             {% include widgets/seeking_note.html %}
           </div>
           {% endif %}

@@ -1,0 +1,9 @@
+<div class="my-3 bg-white shadow-sm rounded-sm">
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-comments"></i> {% include t.html en="Beyond papers" zh="论文之外" %}</h6>
+    <dl class="beyond px-3 pt-3 mb-0">
+        {% for item in site.data.research.beyond %}
+        <dt>{% include t.html en=item.name zh=item.name_zh %}</dt>
+        <dd>{% include t.html en=item.text zh=item.text_zh %}</dd>
+        {% endfor %}
+    </dl>
+</div>

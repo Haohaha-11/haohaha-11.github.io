@@ -5,8 +5,12 @@
         <a href="publications">({% include t.html en="view all" zh="查看全部" %} <i class="fas fa-angle-double-right"></i>)</a>
     </h6>
     {% include widgets/works_fold.html %}
-    {% for item in publications limit:8 %}
-        {% include widgets/publication_item.html item=item %}    
+    {% comment %} The first four get a full entry, the rest one line each. {% endcomment %}
+    {% for item in publications limit: 4 %}
+        {% include widgets/publication_item.html item=item short=true %}
+    {% endfor %}
+    {% for item in publications offset: 4 %}
+        {% include widgets/publication_row.html item=item %}
     {% endfor %}
     <h6 class="d-block p-3 mt-0 text-right">
         <a href="publications">{% include t.html en="All works" zh="全部工作" %} <i class="fas fa-angle-double-right"></i></a>

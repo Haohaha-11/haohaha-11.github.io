@@ -1,0 +1,16 @@
+{% comment %} Research threads with their works, then the reflection (data: _data/research.yml). {% endcomment %}
+<div class="my-3 bg-white shadow-sm rounded-sm">
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-compass"></i> {% include t.html en="Research" zh="研究" %}</h6>
+    <div class="row px-3 pt-3">
+        {% for item in site.data.research.threads %}
+        <div class="col-md-4 mb-3 thread">
+            <h5>{% include t.html en=item.name zh=item.name_zh %}</h5>
+            <p>{% include t.html en=item.desc zh=item.desc_zh %}</p>
+            <p class="thread-works">{{ item.works }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="px-3 pt-2 pb-2">
+        <p class="reflection-text">{% include t.html en=site.data.research.reflection zh=site.data.research.reflection_zh %}</p>
+    </div>
+</div>

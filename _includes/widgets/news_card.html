@@ -1,21 +1,18 @@
-{% assign news_by_year = site.news | sort: "date" | reverse | slice: 0, include.limit | group_by_exp: "item", "item.date | date: '%Y'" -%}
-
+{% comment %} Newest first. The first `include.open` items are visible, older ones sit behind "Earlier". {% endcomment %}
+{% assign news = site.news | sort: "date" | reverse %}
 <div class="my-3 bg-white shadow-sm rounded-sm">
     <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-rss"></i> {% include t.html en="News" zh="动态" %}</h6>
-    <div class="px-3 pb-1">
-        {% for year in news_by_year %}
-        <div class="media py-1 {% if not_first -%}border-top border-gray{%- endif %}">
-            {% assign not_first = true %}
-            <div class="mr-3 text-muted my-1">{{ year.name }}</div>
-            <div class="media-body">
-                {% for item in year.items %}
-                <div class="my-1 d-flex">
-                    <div>{% include t.html en=item.title zh=item.title_zh %}</div>
-                    <div class="ml-auto mt-auto text-muted no-break"><i class="l-en">{{ item.date | date: "%b" }}</i><span class="l-zh">{{ item.date | date: "%-m" }} 月</span></div>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
+    <div class="px-3 pt-2 pb-1">
+        {% for item in news limit: include.open %}
+        <div class="news-row"><time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: "%Y.%m" }}</time><div>{% include t.html en=item.title zh=item.title_zh %}</div></div>
         {% endfor %}
+        {% if news.size > include.open %}
+        <details class="news-more">
+            <summary>{% include t.html en="Earlier" zh="更早" %}</summary>
+            {% for item in news offset: include.open %}
+            <div class="news-row"><time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: "%Y.%m" }}</time><div>{% include t.html en=item.title zh=item.title_zh %}</div></div>
+            {% endfor %}
+        </details>
+        {% endif %}
     </div>
 </div>

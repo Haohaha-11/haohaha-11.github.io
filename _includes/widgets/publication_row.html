@@ -1,0 +1,7 @@
+{%- comment -%} One-line entry for works that are not featured on the home page. {%- endcomment -%}
+{% assign item = include.item %}
+<div class="work-row border-bottom border-gray">
+    <span class="work-anchor" id="work-{{ item.short | slugify }}"></span>
+    <a class="work-row-title" href="{{ '/publications' | relative_url }}#work-{{ item.short | slugify }}">{{ item.title }}</a>
+    {% include widgets/pub_status.html item=item %}
+</div>

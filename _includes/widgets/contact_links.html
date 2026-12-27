@@ -1,0 +1,9 @@
+{% comment %} Contact links in words, under the bio. {% endcomment %}
+{% assign p = site.data.profile %}
+<p class="contact-links">
+  <a href="mailto:{{ p.email | encode_email }}">{% include t.html en="Email" zh="邮箱" %}</a>
+  <a class="l-en" target="_blank" href="{{ p.resume }}">CV</a><a class="l-zh" target="_blank" href="{{ p.resume_zh }}">简历</a>
+  <a target="_blank" href="https://scholar.google.com/citations?user={{ p.gscholar }}&hl=en">Google Scholar</a>
+  <a target="_blank" href="https://github.com/{{ p.github }}">GitHub</a>
+  <a target="_blank" href="https://www.xiaohongshu.com/user/profile/{{ p.xiaohongshu }}">{% include t.html en="RedNote" zh="小红书" %}</a>
+</p>

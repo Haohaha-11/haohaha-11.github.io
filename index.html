@@ -9,7 +9,7 @@ num_selected: 10
 {% if site.data.display.homepage.show_news %}
     {% assign count_news = site.news | size %}
     {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+        {% include widgets/news_card.html open=site.data.display.homepage.num_news %}
     {% endif %}
 {% endif %}
 
@@ -23,17 +23,13 @@ num_selected: 10
     %}
 {% endif %}
 
-{% include widgets/research_interests_card.html %}
+{% include widgets/research_card.html %}
 
 {% if site.data.display.homepage.show_experience %}
 {% include widgets/experience_card.html %}
 {% endif %}
 
-{% include widgets/reflection_card.html %}
-
-{% include widgets/current_learning_card.html %}
-
-{% include widgets/other_projects_card.html %}
+{% include widgets/beyond_card.html %}
 
 <!-- <script>
     !

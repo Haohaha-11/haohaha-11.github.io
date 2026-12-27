@@ -1,4 +1,6 @@
 {% assign item = include.item %}
+{% assign about = item.abstract %}{% assign about_zh = item.abstract_zh %}
+{% if include.short and item.tldr %}{% assign about = item.tldr %}{% assign about_zh = item.tldr_zh %}{% endif %}
 <span class="work-anchor" id="work-{{ item.short | slugify }}"></span>
 <div class="d-none d-md-block">
     <div class="row no-gutters border-bottom border-gray">
@@ -9,7 +11,7 @@
             <h5 class="mt-0 mb-1 font-weight-normal">{{ item.title }}</h5>
             <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
             {% include widgets/pub_status.html item=item %}
-            <p class="mt-0 mb-0 small text-muted">{% include t.html en=item.abstract zh=item.abstract_zh %}</p>
+            <p class="mt-0 mb-0 small text-muted">{% include t.html en=about zh=about_zh %}</p>
             
             <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
                 {% for link in item.links %}
@@ -33,7 +35,7 @@
             <h5 class="mt-0 mb-1 font-weight-normal">{{ item.title }}</h5>
             <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
             {% include widgets/pub_status.html item=item %}
-            <p class="mt-0 mb-0 small text-muted d-none d-sm-block">{% include t.html en=item.abstract zh=item.abstract_zh %}</p>
+            <p class="mt-0 mb-0 small text-muted d-none d-sm-block">{% include t.html en=about zh=about_zh %}</p>
             
             <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
                 {% for link in item.links %}

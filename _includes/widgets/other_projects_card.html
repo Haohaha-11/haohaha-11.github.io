@@ -1,9 +1,0 @@
-<div class="my-3 bg-white shadow-sm rounded-sm">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-comments"></i> {% include t.html en="Other" zh="其他" %}</h6>
-    <div class="px-3 pt-3 pb-2">
-        {% for paragraph in site.data.research.other %}
-        {% assign paragraph_zh = site.data.research.other_zh[forloop.index0] %}
-        <p class="mb-2">{% include t.html en=paragraph zh=paragraph_zh %}</p>
-        {% endfor %}
-    </div>
-</div>
