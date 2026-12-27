@@ -2,8 +2,10 @@
 title: "CKMIL: Cascaded Key-Instance Attention Multiple Instance Learning for Histopathology Whole Slide Image Analysis"
 date: 2026-01-01
 submission_date: 2025-07-25
+short: "CKMIL"
+fold_focus: 9
 selected: true
-order: 2
+order: 5
 cover: /assets/images/publications/ckmil-aaai-2026.png
 authors:
   - "Hao Jiang"

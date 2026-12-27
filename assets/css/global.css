@@ -1,7 +1,28 @@
 @charset "utf-8";
+/* Orange and black. --accent is used for text, --accent-bright for shapes. */
+:root {
+    --accent: #b04f29;
+    --accent-bright: #c8643f;
+    --ink: #1f1b19;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+}
+
 body {
     font-family: "Lato", sans-serif;
     font-weight: 400;
+    color: var(--ink);
     padding-top: 5.0rem;
 }
 
@@ -60,11 +81,11 @@ img.lazy {
 }
 
 
-/* ---------- Reflection card: one paragraph with a blue rule ---------- */
+/* ---------- Reflection card: one paragraph with an orange rule ---------- */
 .reflection-text {
     color: #343a40;
     line-height: 1.7;
-    border-left: 3px solid #004098;
+    border-left: 3px solid var(--accent);
     padding-left: .9rem;
 }
 
@@ -83,10 +104,14 @@ img.lazy {
 
 /* ---------- Key terms in the bio and reflection ---------- */
 .term {
-    color: #004098;
+    padding: 0 .15em;
+    background: rgba(200, 100, 63, .13);
+    border-radius: 2px;
 }
 
 .term-key {
+    background: none;
+    color: var(--accent);
     font-weight: 700;
 }
 
@@ -116,7 +141,7 @@ img.lazy {
 
 .social-icon:hover,
 .social-icon:focus {
-    color: #004098;
+    color: var(--accent);
     transform: translateY(-1px);
     text-decoration: none;
 }
@@ -136,7 +161,7 @@ img.lazy {
 
 /* ---------- Experience | Honors & Awards card ---------- */
 .section-heading {
-    color: #004098;
+    color: var(--accent);
 }
 
 /* ---------- Venue / status badges on works ---------- */
@@ -149,13 +174,13 @@ img.lazy {
 }
 
 .pub-badge-accepted {
-    background: #004098;
+    background: var(--accent);
     color: #fff;
 }
 
 .pub-badge-preprint {
-    background: rgba(0, 64, 152, .08);
-    color: #004098;
+    background: rgba(196, 98, 62, .08);
+    color: var(--accent);
 }
 
 .pub-badge-submitted {
@@ -165,7 +190,7 @@ img.lazy {
 
 /* ---------- Blog ---------- */
 .blog-header h1 {
-    color: #004098;
+    color: var(--accent);
 }
 
 .blog-entry:last-child {
@@ -178,7 +203,7 @@ img.lazy {
 
 .blog-entry-title a:hover,
 .blog-entry-title a:focus {
-    color: #004098;
+    color: var(--accent);
     text-decoration: none;
 }
 
@@ -222,13 +247,16 @@ img.lazy {
    A fixed pseudo-element instead of background-attachment: fixed, which
    iOS Safari ignores. Cards keep a light frosted-glass look on top of it. */
 body.bg-light {
-    background-color: #f3f6fa !important;
+    background-color: #fbf8f4 !important;
 }
 
-/* The image is faded into a near-white base so it reads as atmosphere, not a
-   blue wall; tune --sky-opacity to taste. */
+/* Blue at the top, warm orange towards the horizon. The gradient recolours the
+   photo-like sky (blend mode "color"), and the whole layer is faded so it stays
+   behind the text; tune --sky-opacity to taste. */
 body {
-    --sky-opacity: .42;
+    --sky-opacity: .58;
+    --sky-light: linear-gradient(180deg, rgba(255, 251, 246, .12) 0%, rgba(255, 246, 236, .62) 46%, rgba(255, 246, 236, .34) 70%, rgba(255, 246, 236, 0) 100%);
+    --sky-tint: linear-gradient(180deg, rgba(88, 140, 184, .75) 0%, rgba(120, 156, 186, .75) 34%, rgba(226, 140, 92, .9) 74%, rgba(222, 112, 58, 1) 100%);
 }
 
 body::before {
@@ -236,21 +264,32 @@ body::before {
     position: fixed;
     inset: 0;
     z-index: -2;
-    background: url('/assets/images/bg/sky-bg.jpg') center bottom / cover no-repeat;
+    background-image: var(--sky-light), var(--sky-tint), url('/assets/images/bg/sky-bg.jpg');
+    background-position: center, center, center bottom;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-blend-mode: normal, color, normal;
     opacity: var(--sky-opacity);
-    filter: saturate(.8);
+}
+
+#koi {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
 }
 
 @media (max-width: 767.98px) {
     body::before {
-        background-image: url('/assets/images/bg/sky-bg-sm.jpg');
+        background-image: var(--sky-light), var(--sky-tint), url('/assets/images/bg/sky-bg-sm.jpg');
     }
 }
 
+/* No blur here: koi stay faintly visible as they pass behind the cards. */
 .bg-white {
-    background-color: rgba(255, 255, 255, .94) !important;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    background-color: rgba(255, 254, 252, .87) !important;
 }
 
 .navbar.bg-light {
@@ -281,7 +320,7 @@ body::before {
 }
 
 .seeking-note strong {
-    color: #004098;
+    color: var(--accent);
 }
 
 .seeking-note a {
@@ -309,24 +348,24 @@ body::before {
 
 .interest-topic {
     font-weight: 700;
-    color: #004098;
+    color: var(--accent);
 }
 
 /* ---------- Author-role badge next to the venue badge ---------- */
 .pub-badge-role {
-    background: #fff4d6;
-    color: #8a5a00;
+    background: var(--ink);
+    color: #fff;
 }
 
 /* ---------- Works sub-tabs: Papers | Projects ---------- */
 .works-tabs .nav-link {
     background: rgba(255, 255, 255, .75);
-    color: #004098;
+    color: var(--accent);
     margin-right: .5rem;
 }
 
 .works-tabs .nav-link.active {
-    background: #004098;
+    background: var(--accent);
     color: #fff;
 }
 
@@ -337,15 +376,15 @@ body::before {
 
 .project-name:hover,
 .project-name:focus {
-    color: #004098;
+    color: var(--accent);
     text-decoration: none;
 }
 
 .project-tag {
     display: inline-block;
     font-size: .72rem;
-    color: #004098;
-    background: rgba(0, 64, 152, .07);
+    color: var(--accent);
+    background: rgba(196, 98, 62, .07);
     border-radius: 999px;
     padding: .05rem .55rem;
     margin: 0 .3rem .25rem 0;
@@ -392,4 +431,174 @@ body::before {
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border-radius: .25rem;
+}
+
+/* ---------- Card headings and navigation ---------- */
+.bg-white > h6 {
+    font-size: 1.1rem;
+    color: var(--accent);
+}
+
+.section-heading {
+    font-size: 1.1rem;
+}
+
+.navbar-light .navbar-nav .active > .nav-link {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.nav-pills .nav-link.active {
+    background: var(--accent);
+}
+
+blockquote {
+    max-width: 920px;
+    margin: 20px 0;
+    padding: 12px 18px;
+    font-style: italic;
+    color: #4a423d;
+    background: rgba(255, 254, 252, .87);
+    border-radius: .25rem;
+}
+
+/* ---------- Folded works strip ---------- */
+.works-fold {
+    padding: 1rem 1rem .8rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.fold-row {
+    display: flex;
+    gap: 3px;
+    height: 190px;
+}
+
+.fold-strip {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: #efe7e0;
+    cursor: pointer;
+    transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.fold-strip.is-open {
+    flex-grow: 6;
+}
+
+.fold-media {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--open-width, 520px);
+    transform: translateX(calc(var(--focus) * -1));
+    transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.is-open .fold-media {
+    transform: translateX(-50%);
+}
+
+.fold-media img,
+.fold-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fold-label {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 3px 7px;
+    background: var(--ink);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.fold-strip:not(.is-open) .fold-label {
+    left: 50%;
+    padding: 8px 3px;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+}
+
+.is-open .fold-label {
+    background: var(--accent);
+}
+
+.fold-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: .2rem 1.5rem;
+    margin: .7rem 0 0;
+    min-height: 1.5rem;
+}
+
+.fold-caption span {
+    flex: none;
+    color: #5d544f;
+}
+
+.work-anchor {
+    display: block;
+    scroll-margin-top: 70px;
+}
+
+@media (max-width: 767.98px) {
+    .fold-row {
+        height: 170px;
+    }
+
+    .fold-strip {
+        min-width: 22px;
+    }
+
+    .fold-caption {
+        flex-direction: column;
+        min-height: 5rem;
+    }
+}
+
+.koi-toggle {
+    margin-left: .8rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fold-strip,
+    .fold-media {
+        transition: none;
+    }
+}
+
+/* On phones the entry height used to depend on a lazy cover behind the text,
+   which cut entries off. The folded strip already shows the covers there. */
+.card.d-md-none {
+    background: transparent;
+    overflow: visible !important;
+}
+
+.card.d-md-none > .card-img {
+    display: none;
+}
+
+.card.d-md-none > .card-img-overlay {
+    position: static;
+    padding: 1rem;
+    background: transparent !important;
 }

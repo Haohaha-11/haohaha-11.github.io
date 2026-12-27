@@ -2,6 +2,8 @@
 title: "ReMAP: Restoring the Perceptual Cycle with Reasoning-Time Latent Visual Memory"
 date: 2026-10-04
 submission_date: 2026-10-04
+short: "ReMAP"
+fold_focus: 9
 selected: true
 order: 1
 role: "First author"

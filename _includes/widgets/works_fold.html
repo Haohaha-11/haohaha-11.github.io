@@ -1,0 +1,20 @@
+{% comment %}
+  Folded overview of all works, oldest to newest: one strip is open, the rest are
+  narrow slices. Hover, tap or use the arrow keys to open another; click the open
+  strip to jump to its entry. Uses `short`, a 900 px copy of the cover in
+  assets/images/fold/<cover name>.jpg, and optional `fold_video`
+  and `fold_focus` (which part of the cover stays visible when narrow, in %).
+{% endcomment %}
+{% assign fold = site.publications | sort: "date" %}
+<div class="works-fold" data-works-fold>
+    <div class="fold-row" role="group" aria-label="All works, oldest to newest">
+        {% for item in fold %}
+        {% assign thumb = item.cover | split: "/" | last | split: "." | first | prepend: "/assets/images/fold/" | append: ".jpg" %}
+        <button type="button" class="fold-strip{% if forloop.last %} is-open{% endif %}" style="--focus: {{ item.fold_focus | default: 50 }}%" data-target="#work-{{ item.short | slugify }}" data-title="{{ item.title | escape }}" data-meta="{{ item.venue }}{% if item.role %}, {{ item.role | downcase }}{% endif %}" aria-label="{{ item.short }}" aria-pressed="{% if forloop.last %}true{% else %}false{% endif %}">
+            <span class="fold-media">{% if item.fold_video %}<video src="{{ item.fold_video | relative_url }}" poster="{{ thumb | relative_url }}" muted loop playsinline preload="metadata"></video>{% else %}<img src="{{ thumb | relative_url }}" alt="">{% endif %}</span>
+            <span class="fold-label">{{ item.short }}</span>
+        </button>
+        {% endfor %}
+    </div>
+    <p class="fold-caption" aria-live="polite"><strong>{{ fold.last.title }}</strong> <span>{{ fold.last.venue }}{% if fold.last.role %}, {{ fold.last.role | downcase }}{% endif %}</span></p>
+</div>

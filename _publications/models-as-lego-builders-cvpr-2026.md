@@ -1,8 +1,10 @@
 ---
 title: "Models as Lego Builders: Assembling Malice from Benign Blocks via Semantic Blueprints"
 date: 2026-03-08
+short: "Lego Builders"
+fold_focus: 40
 selected: true
-order: 4
+order: 7
 cover: /assets/images/publications/models-as-lego-builders-cvpr-2026.png
 # 作者顺序与 arXiv 2603.07590 一致
 authors:

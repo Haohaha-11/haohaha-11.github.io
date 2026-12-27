@@ -2,8 +2,10 @@
 title: "Persuasion in Scene: A Multi-Agent Typographic Jailbreak Crew against Large Vision-Language Models"
 date: 2026-01-01
 submission_date: 2025-12-09
+short: "Persuasion in Scene"
+fold_focus: 60
 selected: true
-order: 3
+order: 6
 cover: /assets/images/publications/persuasion-in-scene-cvpr-2026.png
 authors:
   - "Linyi Jiang*"

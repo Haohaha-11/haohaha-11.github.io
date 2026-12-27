@@ -4,7 +4,8 @@
         {% if include.title %}{{ include.title }}{% else %}<i class="fas fa-star"></i> Selected Recent Publications{% endif %}
         <a href="publications">(view all <i class="fas fa-angle-double-right"></i>)</a>
     </h6>
-    {% for item in publications limit:5 %}
+    {% include widgets/works_fold.html %}
+    {% for item in publications limit:8 %}
         {% include widgets/publication_item.html item=item %}    
     {% endfor %}
     <h6 class="d-block p-3 mt-0 text-right">

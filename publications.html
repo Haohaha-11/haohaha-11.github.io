@@ -11,6 +11,8 @@ body_attr: >-
     Selected papers and manuscripts. More on my <a href="https://scholar.google.com/citations?user=NeR_ViIAAAAJ&hl=en">🔗 Google Scholar</a>.
 </blockquote>
 
+<div class="mb-4 bg-white shadow-sm rounded-sm">{% include widgets/works_fold.html %}</div>
+
 {% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
 
 <div class="row">
