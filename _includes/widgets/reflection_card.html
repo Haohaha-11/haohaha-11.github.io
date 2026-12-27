@@ -1,6 +1,6 @@
 <div class="my-3 bg-white shadow-sm rounded-sm">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-lightbulb"></i> Reflection</h6>
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-lightbulb"></i> {% include t.html en="Reflection" zh="思考" %}</h6>
     <div class="px-3 pt-3 pb-2">
-        <p class="reflection-text">{{ site.data.research.reflection }}</p>
+        <p class="reflection-text">{% include t.html en=site.data.research.reflection zh=site.data.research.reflection_zh %}</p>
     </div>
 </div>

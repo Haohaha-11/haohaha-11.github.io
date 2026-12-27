@@ -2,10 +2,10 @@
   Research Interests: bold topic + one sentence each (data: _data/research.yml → interests).
 {% endcomment %}
 <div class="my-3 bg-white shadow-sm rounded-sm">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-compass"></i> Research Interests</h6>
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-compass"></i> {% include t.html en="Research Interests" zh="研究兴趣" %}</h6>
     <ul class="research-interests mb-0">
         {% for item in site.data.research.interests %}
-        <li><span class="interest-topic">{{ item.name }}:</span> {{ item.desc }}</li>
+        <li><span class="l-en"><span class="interest-topic">{{ item.name }}:</span> {{ item.desc }}</span><span class="l-zh" lang="zh-CN"><span class="interest-topic">{{ item.name_zh }}：</span>{{ item.desc_zh }}</span></li>
         {% endfor %}
     </ul>
 </div>

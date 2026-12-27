@@ -54,7 +54,8 @@
                 if (v) { if (on && !calm) v.play().catch(function () {}); else v.pause(); }
             });
             cap.querySelector('strong').textContent = P[cur].dataset.title;
-            cap.querySelector('span').textContent = P[cur].dataset.meta;
+            cap.querySelector('.l-en').textContent = P[cur].dataset.meta;
+            cap.querySelector('.l-zh').textContent = P[cur].dataset.metaZh;
             run();
         }
         P.forEach(function (p, i) {

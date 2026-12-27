@@ -6,9 +6,9 @@ permalink: /notes/
 <div class="row">
   <div class="col-12 col-lg-10">
     <div class="my-3 p-4 bg-white shadow-sm rounded-sm">
-      <h1 class="h3">Notes are now part of the Blog</h1>
-      <p class="mb-3 text-muted">The notes section has moved to the daily blog.</p>
-      <a href="{{ '/blog/' | relative_url }}">Open the Blog <span aria-hidden="true">&#8594;</span></a>
+      <h1 class="h3">{% include t.html en="Notes are now part of the Blog" zh="笔记已并入博客" %}</h1>
+      <p class="mb-3 text-muted">{% include t.html en="The notes section has moved to the daily blog." zh="笔记栏目已经搬到博客里。" %}</p>
+      <a href="{{ '/blog/' | relative_url }}">{% include t.html en="Open the Blog" zh="打开博客" %} <span aria-hidden="true">&#8594;</span></a>
     </div>
   </div>
 </div>

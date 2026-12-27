@@ -1,7 +1,7 @@
 {% assign news_by_year = site.news | sort: "date" | reverse | slice: 0, include.limit | group_by_exp: "item", "item.date | date: '%Y'" -%}
 
 <div class="my-3 bg-white shadow-sm rounded-sm">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-rss"></i> News</h6>
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-rss"></i> {% include t.html en="News" zh="动态" %}</h6>
     <div class="px-3 pb-1">
         {% for year in news_by_year %}
         <div class="media py-1 {% if not_first -%}border-top border-gray{%- endif %}">
@@ -10,8 +10,8 @@
             <div class="media-body">
                 {% for item in year.items %}
                 <div class="my-1 d-flex">
-                    <div>{{ item.title }}</div>
-                    <div class="ml-auto mt-auto text-muted no-break"><i>{{ item.date | date: "%b" }}</i></div>
+                    <div>{% include t.html en=item.title zh=item.title_zh %}</div>
+                    <div class="ml-auto mt-auto text-muted no-break"><i class="l-en">{{ item.date | date: "%b" }}</i><span class="l-zh">{{ item.date | date: "%-m" }} 月</span></div>
                 </div>
                 {% endfor %}
             </div>

@@ -25,4 +25,5 @@ abstract: >-
   inter-instance correlations.
 links:
   PDF: https://haoceanlab.cn/pdfs/ckmil-aaai-26.pdf
+abstract_zh: '面向病理全切片图像的级联关键实例注意力框架，保留稀疏的诊断信号，同时高效建模实例之间的全局关联。'
 ---

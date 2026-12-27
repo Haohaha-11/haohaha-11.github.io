@@ -3,13 +3,13 @@
         <div class="row my-3">
             <div class="col-6">
                 <div class="text-muted">
-                    <i>Last updated: {{ "now" | date: "%b %Y" }}</i>
-                    <button type="button" id="koi-toggle" class="koi-toggle">Pause the fish</button>
+                    <i class="l-en">Last updated: {{ "now" | date: "%b %Y" }}</i><span class="l-zh" lang="zh-CN">最近更新：{{ "now" | date: "%Y 年 %-m 月" }}</span>
+                    <button type="button" id="koi-toggle" class="koi-toggle">{% include t.html en="Pause the fish" zh="让鱼停下" %}</button>
                 </div>
             </div>
             <div class="col-6">
                 <div class="text-right text-muted">
-                    {{ site.data.profile.footer_text }}
+                    {% include t.html en=site.data.profile.footer_text zh=site.data.profile.footer_text_zh %}
                 </div>
             </div>
         </div>

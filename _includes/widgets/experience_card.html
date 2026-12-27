@@ -12,18 +12,18 @@
                     {% if site.data.profile.experience %}
                     <div class="col-md-6">
                         <div class="mx-2 my-1">
-                            <h6 class="section-heading">Experience</h6>
+                            <h6 class="section-heading">{% include t.html en="Experience" zh="经历" %}</h6>
                             <ul class="list-unstyled mb-1">
                                 {% for item in site.data.profile.experience %}
                                 <li class="media mb-2">
                                     {% if item.logo %}<img src="{{ item.logo }}" alt="{{ item.name }}" style="width: 18px;" class="mr-1 mt-1">{% endif %}
                                     <div class="media-body">
-                                        <p class="my-0">{{ item.name }}</p>
+                                        <p class="my-0">{% include t.html en=item.name zh=item.name_zh %}</p>
                                         {% if item.roles %}
                                         {% for role in item.roles %}
                                         <p class="small my-0 d-flex experience-role">
-                                            <span>{{ role.title }}</span>
-                                            <em class="ml-auto pl-3 no-break">{{ role.date }}</em>
+                                            <span>{% include t.html en=role.title zh=role.title_zh %}</span>
+                                            <em class="ml-auto pl-3 no-break">{% include t.html en=role.date zh=role.date_zh %}</em>
                                         </p>
                                         {% endfor %}
                                         {% else %}
@@ -62,10 +62,10 @@
                     <!-- 奖项栏在宽屏下相对左侧 Experience 竖直居中 -->
                     <div class="col-md-6 align-self-md-center">
                         <div class="mx-2 my-1">
-                            <h6 class="section-heading">Honors & Awards</h6>
+                            <h6 class="section-heading">{% include t.html en="Honors & Awards" zh="荣誉奖项" %}</h6>
                             <ul class="list small pl-3 mb-1">
                                 {% for item in site.data.profile.awards %}
-                                <li><div class="d-flex"><span>{{ item.name }}</span><em class="ml-auto pl-3 no-break">{{ item.date }}</em></div></li>
+                                <li><div class="d-flex"><span>{% include t.html en=item.name zh=item.name_zh %}</span><em class="ml-auto pl-3 no-break">{{ item.date }}</em></div></li>
                                 {% endfor %}
                             </ul>
                         </div>

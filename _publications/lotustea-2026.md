@@ -27,4 +27,5 @@ links:
   arXiv: https://arxiv.org/abs/2612.28941
   Project: https://evophys.com/lotustea/
   Code: https://github.com/EvoPhys-AI/LotusTea
+abstract_zh: '手改变了物体的状态，等物体离开画面，视频世界模型还记得吗？这个基准考的就是这件事。'
 ---

@@ -20,7 +20,7 @@ a:hover {
 }
 
 body {
-    font-family: "Lato", sans-serif;
+    font-family: "Lato", "PingFang SC", "MiSans", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     font-weight: 400;
     color: var(--ink);
     padding-top: 5.0rem;
@@ -832,4 +832,38 @@ small {
 .social-icon img {
     width: 1.2rem;
     height: 1.2rem;
+}
+
+/* ---------- Language switch ---------- */
+html[data-lang="zh"] .l-en,
+html:not([data-lang="zh"]) .l-zh {
+    display: none !important;
+}
+
+/* Chinese has no italics; browsers would only slant the characters */
+.l-zh {
+    font-style: normal;
+}
+
+.lang-switch {
+    min-width: 3.1rem;
+    margin-left: auto;
+    margin-right: .6rem;
+    padding: .2rem .55rem;
+    border: 0;
+    background: rgba(200, 100, 63, .14);
+    color: var(--accent);
+    font-size: .88rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.lang-switch:hover {
+    background: rgba(200, 100, 63, .26);
+}
+
+@media (min-width: 576px) {
+    .lang-switch {
+        margin: 0 0 0 .8rem;
+    }
 }

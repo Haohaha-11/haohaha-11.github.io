@@ -1,6 +1,7 @@
 <nav class="navbar navbar-expand-sm navbar-light bg-light fixed-top mb-5 shadow-sm">
     <div class="container">
-        <a class="navbar-brand" href="{{ '/' | relative_url }}"><strong>{{site.data.profile.navbar_name}}</strong></a>
+        <a class="navbar-brand" href="{{ '/' | relative_url }}"><strong>{% include t.html en=site.data.profile.navbar_name zh=site.data.profile.navbar_name_zh %}</strong></a>
+        <button type="button" class="lang-switch order-sm-3" data-lang-switch><span class="l-en" lang="zh-CN" aria-label="切换到中文">中文</span><span class="l-zh" lang="en" aria-label="Switch to English">EN</span></button>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -9,7 +10,7 @@
             <ul class="navbar-nav ml-auto">
                 {% for item in site.data.navigation.pages %}
                 <li class="nav-item {% if item.name == page.navbar_name %}active{% endif %}">
-                    <a class="nav-link" href="{{ item.url | relative_url }}">{{ item.name }}
+                    <a class="nav-link" href="{{ item.url | relative_url }}">{% include t.html en=item.name label=true %}
                         {% if item.url == page.url %}<span class="sr-only">(current)</span>{% endif %}
                     </a>
                 </li>

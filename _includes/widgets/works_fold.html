@@ -11,14 +11,14 @@
     <div class="fold-row" role="group" aria-label="All works, oldest to newest">
         {% for item in fold %}
         {% assign thumb = item.cover | split: "/" | last | split: "." | first | prepend: "/assets/images/fold/" | append: ".jpg" %}
-        <button type="button" class="fold-strip{% if forloop.last %} is-open{% endif %}" style="--focus: {{ item.fold_focus | default: 50 }}%; --align: {{ item.fold_align | default: "center" }}; --zoom: {{ item.fold_zoom | default: 1 }}" data-target="#work-{{ item.short | slugify }}" data-title="{{ item.title | escape }}" data-meta="{{ item.venue }}{% if item.role %}, {{ item.role | downcase }}{% endif %}" aria-label="{{ item.short }}" aria-pressed="{% if forloop.last %}true{% else %}false{% endif %}">
+        <button type="button" class="fold-strip{% if forloop.last %} is-open{% endif %}" style="--focus: {{ item.fold_focus | default: 50 }}%; --align: {{ item.fold_align | default: "center" }}; --zoom: {{ item.fold_zoom | default: 1 }}" data-target="#work-{{ item.short | slugify }}" data-title="{{ item.title | escape }}" data-meta="{{ item.venue }}{% if item.role %}, {{ item.role | downcase }}{% endif %}" data-meta-zh="{{ site.data.zh[item.venue] | default: item.venue }}{% if item.role %}，{{ site.data.zh[item.role] | default: item.role }}{% endif %}" aria-label="{{ item.short }}" aria-pressed="{% if forloop.last %}true{% else %}false{% endif %}">
             <span class="fold-media">{% if item.fold_video %}<video src="{{ item.fold_video | relative_url }}" poster="{{ thumb | relative_url }}" muted loop playsinline preload="metadata"></video>{% else %}<img src="{{ thumb | relative_url }}" alt="">{% endif %}</span>
             <span class="fold-label">{{ item.short }}</span>
         </button>
         {% endfor %}
     </div>
     <div class="fold-foot">
-        <p class="fold-caption" aria-live="polite"><strong>{{ fold.last.title }}</strong> <span>{{ fold.last.venue }}{% if fold.last.role %}, {{ fold.last.role | downcase }}{% endif %}</span></p>
+        <p class="fold-caption" aria-live="polite"><strong>{{ fold.last.title }}</strong> <span class="l-en">{{ fold.last.venue }}{% if fold.last.role %}, {{ fold.last.role | downcase }}{% endif %}</span><span class="l-zh" lang="zh-CN">{{ site.data.zh[fold.last.venue] | default: fold.last.venue }}{% if fold.last.role %}，{{ site.data.zh[fold.last.role] | default: fold.last.role }}{% endif %}</span></p>
         <div class="fold-steps">
             <button type="button" data-step="-1" aria-label="Unfold the previous work"><i class="fas fa-chevron-left"></i></button>
             <button type="button" data-step="1" aria-label="Unfold the next work"><i class="fas fa-chevron-right"></i></button>

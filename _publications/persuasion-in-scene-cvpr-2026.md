@@ -23,4 +23,5 @@ abstract: >-
   and improve cross-modal attack success against large vision-language models.
 links:
   PDF: https://haoceanlab.cn/pdfs/persuasion-in-scene-cvpr-2026.pdf
+abstract_zh: '多智能体图文排印越狱框架，由 PROMPTER、PAINTER、GUIDER 三个小组协作，构造贴合场景的图文提示，提高对大型视觉语言模型的跨模态攻击成功率。'
 ---

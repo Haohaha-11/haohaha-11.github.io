@@ -2,6 +2,7 @@
 # this order. repo = "owner/name" (drives the link and the live star button);
 # desc = one sentence; tags = short keywords (optional); links = extra links (optional).
 - name: ReMAP
+  desc_zh: "ReMAP 官方代码：在推理过程中使用潜在视觉记忆，让多模态推理始终扎根于看到的内容。"
   repo: Haohaha-11/ReMAP
   desc: >-
     Official code for ReMAP: reasoning-time latent visual memory that keeps
@@ -11,6 +12,7 @@
     Paper: https://arxiv.org/abs/2610.05097
 
 - name: PiVoT
+  desc_zh: "只指出处，不做转述：核对引用是否有据、是否忠实，逐条给出结论，摘录保证逐字一致，并附冻结的评测基准。"
   repo: Haohaha-11/PiVoT
   desc: >-
     Point, don't paraphrase: a citation grounding and faithfulness verifier with
@@ -18,6 +20,7 @@
   tags: [LLM Evaluation, Citation Grounding]
 
 - name: research-agent-discipline
+  desc_zh: "三个用于 AI 研究的 Codex skill：动手前先问清楚，交接时核对覆盖范围，实验代码始终可审查。"
   repo: Haohaha-11/research-agent-discipline
   desc: >-
     Three Codex skills for AI research: ask before building, verify coverage at
@@ -25,6 +28,7 @@
   tags: [AI Agents, Research Workflow]
 
 - name: Draw-in-Win
+  desc_zh: "达到发表水准的科研绘图配方，面向数学建模、科研和数据分析。"
   repo: Haohaha-11/Draw-in-Win
   desc: >-
     Publication-ready scientific visualization recipes for mathematical
@@ -32,6 +36,7 @@
   tags: [Visualization, Matplotlib]
 
 - name: gomoku-lab
+  desc_zh: "用 Python 写的五子棋博弈树搜索，包含 minimax 和 alpha-beta 剪枝，配水墨风网页棋盘。"
   repo: Haohaha-11/gomoku-lab
   desc: >-
     Gomoku game-tree search in Python (minimax and alpha-beta pruning) with an
@@ -39,6 +44,7 @@
   tags: [Game AI, Search]
 
 - name: ForBeats
+  desc_zh: "可审查的 FL Studio 做 beat 流程，附课程参考资料和工程模板。"
   repo: Haohaha-11/ForBeats
   desc: >-
     A reviewable beat-making pipeline for FL Studio, with course references and

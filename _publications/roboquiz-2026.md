@@ -26,4 +26,5 @@ links:
   arXiv: https://arxiv.org/abs/2612.25717
   Project: https://roboquiz.github.io
   Code: https://github.com/roboquiz/roboquiz
+abstract_zh: '面向通用物理智能体的评测基准，在同一套任务上评测各个组件和完整系统。'
 ---

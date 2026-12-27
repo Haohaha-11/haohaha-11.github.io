@@ -6,6 +6,24 @@
     {%- comment -%} 标签页标题：首页只显示名字，其他页面为 "页面名 - 名字" {%- endcomment -%}
     <title>{% if page.url == "/" %}{{ site.data.profile.primary_name }}{% else %}{{ page.title }} - {{ site.data.profile.primary_name }}{% endif %}</title>
 
+    {%- if page.url == "/" -%}{%- assign title_zh = site.data.profile.secondary_name -%}{%- else -%}{%- assign title_zh = site.data.zh[page.title] | default: page.title | append: " - " | append: site.data.profile.secondary_name -%}{%- endif %}
+    <!-- Language: set before the first paint. ?lang=zh or ?lang=en in a link wins, then the last choice, then English. -->
+    <script>
+        (function (root) {
+            var titles = { en: document.title, zh: {{ title_zh | jsonify }} };
+            window.setLang = function (lang, keep) {
+                lang = lang === 'zh' ? 'zh' : 'en';
+                root.setAttribute('data-lang', lang);
+                root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+                document.title = titles[lang];
+                if (keep) try { localStorage.setItem('lang', lang); } catch (e) {}
+            };
+            var asked = (location.search.match(/[?&]lang=(zh|en)\b/) || [])[1], saved;
+            try { saved = localStorage.getItem('lang'); } catch (e) {}
+            setLang(asked || saved, !!asked);
+        })(document.documentElement);
+    </script>
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA==" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous">

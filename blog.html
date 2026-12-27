@@ -7,8 +7,8 @@ permalink: /blog/
 <div class="row">
   <div class="col-12 col-lg-10">
     <header class="blog-header pt-4">
-      <h1><i class="fas fa-pen-nib"></i> Blog</h1>
-      <p class="text-muted">Daily writing on research, systems, and learning.</p>
+      <h1><i class="fas fa-pen-nib"></i> {% include t.html en="Blog" zh="博客" %}</h1>
+      <p class="text-muted">{% include t.html en="Daily writing on research, systems, and learning." zh="每天写一点研究、系统和学习。" %}</p>
     </header>
 
     {% if site.posts.size > 0 %}
@@ -20,7 +20,7 @@ permalink: /blog/
             <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
           </h2>
           <time class="blog-entry-date small text-muted" datetime="{{ post.date | date_to_xmlschema }}">
-            {{ post.date | date: "%B %-d, %Y" }}
+            <span class="l-en">{{ post.date | date: "%B %-d, %Y" }}</span><span class="l-zh" lang="zh-CN">{{ post.date | date: "%Y 年 %-m 月 %-d 日" }}</span>
           </time>
         </div>
         {% if post.summary %}<p class="mb-2 text-muted">{{ post.summary }}</p>{% endif %}
@@ -34,7 +34,7 @@ permalink: /blog/
     </div>
     {% else %}
     <div class="my-3 p-4 bg-white shadow-sm rounded-sm">
-      <p class="mb-0 text-muted">The first post is on its way.</p>
+      <p class="mb-0 text-muted">{% include t.html en="The first post is on its way." zh="第一篇马上就来。" %}</p>
     </div>
     {% endif %}
   </div>

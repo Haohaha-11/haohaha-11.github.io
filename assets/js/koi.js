@@ -180,7 +180,7 @@
         cancelAnimationFrame(raf); raf = 0;
         if (!paused && !document.hidden) raf = requestAnimationFrame(loop);
         var b = document.getElementById('koi-toggle');
-        if (b) { b.textContent = paused ? 'Let the fish swim' : 'Pause the fish'; b.setAttribute('aria-pressed', paused); }
+        if (b) { b.querySelector('.l-en').textContent = paused ? 'Let the fish swim' : 'Pause the fish'; b.querySelector('.l-zh').textContent = paused ? '让鱼游起来' : '让鱼停下'; b.setAttribute('aria-pressed', paused); }
     }
     window.addEventListener('resize', function () { resize(); paint(performance.now() / 1000); });
     window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; } });

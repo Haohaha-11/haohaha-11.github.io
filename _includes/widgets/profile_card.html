@@ -4,11 +4,11 @@
       <div class="card-body p-5">
         <div class="row">
           <div class="col">
-            <p class="h1 font-weight-normal">{{ site.data.profile.primary_name }} <small>{{ site.data.profile.secondary_name }}</small></p>
+            <p class="h1 font-weight-normal"><span class="l-en">{{ site.data.profile.primary_name }} <small>{{ site.data.profile.secondary_name }}</small></span><span class="l-zh" lang="zh-CN">{{ site.data.profile.secondary_name }} <small>{{ site.data.profile.primary_name }}</small></span></p>
             {% if site.data.profile.positions or site.data.profile.cv_link %}
             <p class="text-profile-position">
               {% for position in site.data.profile.positions %}
-              {{ position }}<br/>
+              {% assign position_zh = site.data.profile.positions_zh[forloop.index0] %}{% include t.html en=position zh=position_zh %}<br/>
               {% endfor %}
               {% if site.data.profile.cv_link %}
               <a target="_blank" href="{{ site.data.profile.cv_link }}"><i class="fas fa-file-alt"></i> [Curriculum Vitae]</a> <br/>
@@ -17,7 +17,8 @@
             {% endif %}
             {% assign p = site.data.profile %}
             {% for paragraph in p.bio %}
-            <p class="text-profile-bio">{{ paragraph }}</p>
+            {% assign paragraph_zh = p.bio_zh[forloop.index0] %}
+            <p class="text-profile-bio">{% include t.html en=paragraph zh=paragraph_zh %}</p>
             {% endfor %}
             <!-- 窄屏下头像列隐藏，联系方式图标改放在简介下方 -->
             <div class="d-md-none">

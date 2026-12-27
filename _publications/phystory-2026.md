@@ -18,4 +18,5 @@ links:
   Project: https://evophys.com/models/phystory/
   PDF: https://evophys.com/research/phystory/PhyStory.pdf
   Code: https://github.com/EvoPhys-AI/PhyStory
+abstract_zh: '由头部和手部位姿驱动的 5B 第一视角世界模型。它能在分钟级的时间里记住手改变过什么，并以流式方式实时闭环运行。'
 ---

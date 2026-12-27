@@ -32,4 +32,5 @@ abstract: >-
 links:
   arXiv: https://arxiv.org/abs/2603.07590
   PDF: https://arxiv.org/pdf/2603.07590
+abstract_zh: 'StructAttack 把有害请求拆成局部无害的语义槽，画成结构化的视觉提示，再利用模型的组合推理拼回隐藏的恶意意图，单次查询即可完成黑盒攻击。'
 ---

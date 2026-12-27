@@ -1,0 +1,25 @@
+# English label -> Chinese label, used by the language switch. Anything missing here stays in English.
+"Home": 首页
+"Works": 工作
+"Projects": 项目
+"Blog": 博客
+"First author": 第一作者
+"Co-first author": 共同第一作者
+"Core contributor": 核心贡献者
+"Co-author": 合作作者
+"Preprint": 预印本
+"Technical Report 2026": 技术报告 2026
+"Project": 项目主页
+"Code": 代码
+"Paper": 论文
+"Multimodal Reasoning": 多模态推理
+"Visual Memory": 视觉记忆
+"LLM Evaluation": 大模型评测
+"Citation Grounding": 引用溯源
+"AI Agents": 智能体
+"Research Workflow": 科研流程
+"Visualization": 可视化
+"Game AI": 博弈 AI
+"Search": 搜索
+"Music": 音乐
+"Hip-hop": 嘻哈

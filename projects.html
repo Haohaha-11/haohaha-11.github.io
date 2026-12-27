@@ -6,7 +6,7 @@ navbar_name: Projects
 {% include widgets/works_tabs.html active="projects" %}
 
 <blockquote>
-    Open-source projects I build and maintain. More on my <a href="https://github.com/{{ site.data.profile.github }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>.
+    <span class="l-en">Open-source projects I build and maintain. More on my <a href="https://github.com/{{ site.data.profile.github }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>.</span><span class="l-zh" lang="zh-CN">我开发和维护的开源项目，更多见 <a href="https://github.com/{{ site.data.profile.github }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>。</span>
 </blockquote>
 
 <div class="row">
@@ -19,10 +19,10 @@ navbar_name: Projects
                 </h5>
                 <a class="github-button" href="https://github.com/{{ project.repo }}" data-show-count="true" aria-label="Star {{ project.repo }} on GitHub">Star</a>
             </div>
-            <p class="small text-muted mb-2">{{ project.desc }}</p>
+            <p class="small text-muted mb-2">{% include t.html en=project.desc zh=project.desc_zh %}</p>
             <div class="mt-auto">
-                {% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
-                {% for link in project.links %}<a class="small ml-1" href="{{ link[1] }}" target="_blank">[{{ link[0] }}]</a>{% endfor %}
+                {% for tag in project.tags %}<span class="project-tag">{% include t.html en=tag label=true %}</span>{% endfor %}
+                {% for link in project.links %}<a class="small ml-1" href="{{ link[1] }}" target="_blank">[{% assign link_name = link[0] %}{% include t.html en=link_name label=true %}]</a>{% endfor %}
             </div>
         </div>
     </div>

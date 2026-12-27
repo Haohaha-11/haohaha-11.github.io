@@ -1,0 +1,3 @@
+{%- comment -%} Bilingual text: en=... zh=... ; or en=... label=true to look the Chinese up in _data/zh.yml. Without Chinese, the English is shown in both languages. {%- endcomment -%}
+{%- assign t_zh = include.zh -%}{%- if include.label -%}{%- assign t_zh = site.data.zh[include.en] -%}{%- endif -%}
+{%- if t_zh -%}<span class="l-en">{{ include.en }}</span><span class="l-zh" lang="zh-CN">{{ t_zh }}</span>{%- else -%}{{ include.en }}{%- endif -%}

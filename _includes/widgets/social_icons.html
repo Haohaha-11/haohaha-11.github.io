@@ -33,7 +33,8 @@
   <a class="social-icon" target="_blank" href="{{ p.cv_link }}" data-toggle="tooltip" data-placement="bottom" title="CV" aria-label="CV"><i class="fas fa-file-alt"></i></a>
   {% endif %}
   {% if p.resume %}
-  <a class="social-icon" target="_blank" href="{{ p.resume }}" data-toggle="tooltip" data-placement="bottom" title="Resume" aria-label="Resume"><i class="fas fa-file-pdf"></i></a>
+  {% if p.resume_zh %}<a class="social-icon l-zh" target="_blank" href="{{ p.resume_zh }}" data-toggle="tooltip" data-placement="bottom" title="简历" aria-label="简历"><i class="fas fa-file-pdf"></i></a>{% endif %}
+  <a class="social-icon{% if p.resume_zh %} l-en{% endif %}" target="_blank" href="{{ p.resume }}" data-toggle="tooltip" data-placement="bottom" title="Resume" aria-label="Resume"><i class="fas fa-file-pdf"></i></a>
   {% endif %}
   {% if p.wechat_qrcode %}
   <a class="social-icon" href="#" data-toggle="modal" data-target="#modal-wechat" title="WeChat" aria-label="WeChat"><i class="fab fa-weixin"></i></a>

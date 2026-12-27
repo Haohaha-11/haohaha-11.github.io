@@ -6,7 +6,7 @@
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- if item.status -%}
-<p class="mt-1 mb-1 small"><span class="pub-badge pub-badge-{{ item.status }}">{% if item.status == "submitted" %}Submitted to {% endif %}{{ item.venue }}</span>{% if item.role %} <span class="pub-badge pub-badge-role">{{ item.role }}</span>{% endif %}</p>
+<p class="mt-1 mb-1 small"><span class="pub-badge pub-badge-{{ item.status }}">{% if item.status == "submitted" %}Submitted to {% endif %}{% include t.html en=item.venue label=true %}</span>{% if item.role %} <span class="pub-badge pub-badge-role">{% include t.html en=item.role label=true %}</span>{% endif %}</p>
 {%- elsif item.pub -%}
 <p class="mt-0 mb-0 small">{{ item.pub_pre }}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }}</p>
 {%- endif -%}

@@ -5,7 +5,7 @@ layout: default
   <div class="col-12 col-lg-10">
     <header class="blog-post-header pt-4">
       <p class="blog-post-meta text-muted mb-2">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}"><span class="l-en">{{ page.date | date: "%B %-d, %Y" }}</span><span class="l-zh" lang="zh-CN">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</span></time>
       </p>
       <h1>{{ page.title }}</h1>
       {% if page.summary %}<p class="lead text-muted">{{ page.summary }}</p>{% endif %}
@@ -25,13 +25,13 @@ layout: default
     <nav class="blog-post-nav my-5 pt-3 border-top" aria-label="Post navigation">
       {% if page.previous %}
       <a class="blog-post-nav-link" href="{{ page.previous.url | relative_url }}">
-        <span class="small text-muted">Previous</span><br>
+        <span class="small text-muted">{% include t.html en="Previous" zh="上一篇" %}</span><br>
         {{ page.previous.title }}
       </a>
       {% else %}<span></span>{% endif %}
       {% if page.next %}
       <a class="blog-post-nav-link text-right" href="{{ page.next.url | relative_url }}">
-        <span class="small text-muted">Next</span><br>
+        <span class="small text-muted">{% include t.html en="Next" zh="下一篇" %}</span><br>
         {{ page.next.title }}
       </a>
       {% endif %}
