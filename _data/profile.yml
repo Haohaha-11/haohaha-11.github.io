@@ -49,12 +49,16 @@ experience:
   roles:
   - title: AI Intern
     title_zh: AI 实习生
+    date: Nov. 2026 - Present
+    date_zh: 2026.11 至今
 - name: TabbyML
   url: https://www.tabbyml.com/
   logo: /assets/images/logos/tabbyml.png
   roles:
   - title: Software Engineer Intern, remote
     title_zh: 软件工程师实习生，远程
+    date: Dec. 2026 - Present
+    date_zh: 2026.12 至今
 - name: Peking University, School of Computer Science
   name_zh: 北京大学计算机学院
   logo: /assets/images/logos/pku.png
