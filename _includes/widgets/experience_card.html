@@ -1,93 +1,32 @@
 {% comment %}
-  Experience | Honors & Awards side by side. An experience item can list several
-  `roles` (title + date) under one institution; items without `roles` fall back
-  to the single dept/position/date layout.
+  Experience, then Honors & Awards. One entry per institution with its logo; an
+  entry can list several `roles` (title + optional date).
 {% endcomment %}
-<div class="row mt-3">
-    <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body p-4">
-
-                <div class="row">
-                    {% if site.data.profile.experience %}
-                    <div class="col-md-6">
-                        <div class="mx-2 my-1">
-                            <h6 class="section-heading">{% include t.html en="Experience" zh="经历" %}</h6>
-                            <ul class="list-unstyled mb-1">
-                                {% for item in site.data.profile.experience %}
-                                <li class="media mb-2">
-                                    {% if item.logo %}<img src="{{ item.logo }}" alt="{{ item.name }}" style="width: 18px;" class="mr-1 mt-1">{% endif %}
-                                    <div class="media-body">
-                                        <p class="my-0">{% include t.html en=item.name zh=item.name_zh %}</p>
-                                        {% if item.roles %}
-                                        {% for role in item.roles %}
-                                        <p class="small my-0 d-flex experience-role">
-                                            <span>{% include t.html en=role.title zh=role.title_zh %}</span>
-                                            <em class="ml-auto pl-3 no-break">{% include t.html en=role.date zh=role.date_zh %}</em>
-                                        </p>
-                                        {% endfor %}
-                                        {% else %}
-                                        <p class="small my-0">{{ item.dept }}</p>
-                                        <p class="small my-0">{{ item.position }} <em class="float-right">{{ item.date }}</em></p>
-                                        {% endif %}
-                                    </div>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    {% if site.data.profile.education %}
-                    <div class="col-md-6">
-                        <div class="mx-2 my-1">
-                            <h6 class="section-heading">Education</h6>
-                            <ul class="list-unstyled mb-1">
-                                {% for item in site.data.profile.education %}
-                                <li class="media mb-1">
-                                    {% if item.logo %}<img src="{{ item.logo }}" alt="{{ item.name }}" style="width: 18px;" class="mr-1 mt-1">{% endif %}
-                                    <div class="media-body">
-                                        <p class="my-0">{{ item.name }}</p>
-                                        <p class="small my-0">{{ item.dept }}</p>
-                                        <p class="small my-0">{{ item.position }} <em class="float-right">{{ item.date }}</em></p>
-                                    </div>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    {% if site.data.profile.awards %}
-                    <!-- 奖项栏在宽屏下相对左侧 Experience 竖直居中 -->
-                    <div class="col-md-6 align-self-md-center">
-                        <div class="mx-2 my-1">
-                            <h6 class="section-heading">{% include t.html en="Honors & Awards" zh="荣誉奖项" %}</h6>
-                            <ul class="list small pl-3 mb-1">
-                                {% for item in site.data.profile.awards %}
-                                <li><div class="d-flex"><span>{% include t.html en=item.name zh=item.name_zh %}</span><em class="ml-auto pl-3 no-break">{{ item.date }}</em></div></li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    {% if site.data.profile.service %}
-                    <div class="col-md-6">
-                        <div class="mx-2 my-1">
-                            <h6 class="section-heading">Service</h6>
-                            <ul class="list small pl-3 mb-1">
-                                {% for item in site.data.profile.service %}
-                                <li>{{ item.name }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                </div>
-
+<div class="my-3 bg-white shadow-sm rounded-sm">
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-briefcase"></i> {% include t.html en="Experience" zh="经历" %}</h6>
+    <div class="row px-3 pt-3">
+        {% for item in site.data.profile.experience %}
+        <div class="col-md-6 mb-3 experience-item">
+            <img src="{{ item.logo }}" alt="">
+            <div>
+                <p class="experience-name">{% if item.url %}<a href="{{ item.url }}" target="_blank">{% include t.html en=item.name zh=item.name_zh %}</a>{% else %}{% include t.html en=item.name zh=item.name_zh %}{% endif %}</p>
+                {% for role in item.roles %}
+                <p class="experience-role">
+                    <span>{% include t.html en=role.title zh=role.title_zh %}</span>
+                    {% if role.date %}<span class="experience-date">{% include t.html en=role.date zh=role.date_zh %}</span>{% endif %}
+                </p>
+                {% endfor %}
             </div>
         </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="my-3 bg-white shadow-sm rounded-sm">
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-award"></i> {% include t.html en="Honors & Awards" zh="荣誉奖项" %}</h6>
+    <div class="px-3 pt-2 pb-1">
+        {% for item in site.data.profile.awards %}
+        <div class="news-row"><time>{{ item.date }}</time><div>{% include t.html en=item.name zh=item.name_zh %}</div></div>
+        {% endfor %}
     </div>
 </div>

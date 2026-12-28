@@ -21,12 +21,9 @@ positions_zh:
   - '<a href="https://www.uestc.edu.cn/" target="_blank">电子科技大学</a>英才实验学院大三，数理基础科学，人工智能方向'
   - '北京大学 HMI Lab 科研实习生，导师<a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank">仉尚航</a>老师'
 # 简介和 News 之间的求学意向一栏，见 widgets/seeking_note.html
-seeking: "Seeking PhD positions"
-seeking_detail: "Fall 2028, direct entry"
-seeking_contact: "Happy to chat about research ideas, PhD positions, or collaborations."
-seeking_zh: "正在寻找博士机会"
-seeking_detail_zh: "2028 年秋季入学，直博"
-seeking_contact_zh: "欢迎来聊研究想法、读博机会或合作。"
+# EMAIL 会换成邮箱链接
+seeking: 'I am <strong>seeking direct-entry PhD positions for Fall 2028</strong>. To talk about research ideas, PhD openings, or a collaboration, write to me at EMAIL.'
+seeking_zh: '我<strong>正在寻找 2028 年秋季入学的直博机会</strong>。想聊研究想法、读博机会或合作，都欢迎写信到 EMAIL。'
 
 # 简介：lead 是贯穿所有工作的问题，bio 点名代表作并给链接，院系和导师写在 positions 里，不重复
 lead: "What should an intelligent system remember, and how should it find that again when it needs it?"
@@ -42,11 +39,25 @@ show_portrait: true
 portrait_url: assets/images/photos/avatar.jpg
 portrait_caption: "Hao Jiang"
 
-# Experience 栏（左）与 Honors & Awards 栏（右）并列；本科学历并入 UESTC 条目。
+# Experience 和 Honors & Awards 各占一栏；本科学历并入 UESTC 条目。date 可以不填。
 # 每个机构下用 roles 列出多段经历（最近的在前）。
 experience:
+- name: EvoPhys AI
+  name_zh: 宇万智能
+  url: https://evophys.com/
+  logo: /assets/images/logos/evophys.svg
+  roles:
+  - title: AI Intern
+    title_zh: AI 实习生
+- name: TabbyML
+  url: https://www.tabbyml.com/
+  logo: /assets/images/logos/tabbyml.png
+  roles:
+  - title: Software Engineer Intern, remote
+    title_zh: 软件工程师实习生，远程
 - name: Peking University, School of Computer Science
   name_zh: 北京大学计算机学院
+  logo: /assets/images/logos/pku.png
   roles:
   - title: >-
       Research Intern with
@@ -56,6 +67,7 @@ experience:
     date_zh: 2026.04 至今
 - name: University of Electronic Science and Technology of China (UESTC)
   name_zh: 电子科技大学
+  logo: /assets/images/logos/uestc.png
   roles:
   - title: >-
       Researcher with
@@ -63,7 +75,7 @@ experience:
     date: Mar. 2025 - Present
     title_zh: '本科生科研，导师<a href="https://liangjiandeng.github.io/" target="_blank">邓良剑</a>老师'
     date_zh: 2025.03 至今
-  - title: B.Sc., Yingcai Honors College (Mathematics &amp; Physics, AI)
+  - title: B.Sc. in Math &amp; Physics (AI), Yingcai Honors College
     date: Sep. 2024 - Jun. 2028
     title_zh: 英才实验学院本科，数理基础科学，人工智能方向
     date_zh: 2024.09 至 2028.06

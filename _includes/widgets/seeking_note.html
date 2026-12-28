@@ -1,12 +1,11 @@
 {% comment %}
-  "Seeking PhD" band between the intro and News. The email goes through
-  encode_email like the contact links.
+  "Seeking PhD" band between the intro and News: one paragraph, with EMAIL
+  replaced by the link (encoded like the contact links).
 {% endcomment %}
 {% assign p = site.data.profile %}
 {% if p.seeking %}
-<div class="seeking-band">
-  <p><span aria-hidden="true">🎓</span><span><strong>{% include t.html en=p.seeking zh=p.seeking_zh %}</strong><br>{% include t.html en=p.seeking_detail zh=p.seeking_detail_zh %}</span></p>
-  <p><span aria-hidden="true">💬</span><span>{% include t.html en=p.seeking_contact zh=p.seeking_contact_zh %}</span></p>
-  <p><span aria-hidden="true">📮</span><a href="mailto:{{ p.email | encode_email }}">{{ p.email | replace: '@', ' (at) ' }}</a></p>
-</div>
+{% capture mail %}<a href="mailto:{{ p.email | encode_email }}">{{ p.email | replace: '@', ' (at) ' }}</a>{% endcapture %}
+{% assign seeking_en = p.seeking | replace: 'EMAIL', mail %}
+{% assign seeking_zh = p.seeking_zh | replace: 'EMAIL', mail %}
+<p class="seeking-band">{% include t.html en=seeking_en zh=seeking_zh %}</p>
 {% endif %}
