@@ -1,12 +1,12 @@
 {% comment %}
-  "Seeking PhD" note shown under the portrait and contact icons (and under the
-  bio on narrow screens). The email goes through encode_email like the icons.
+  "Seeking PhD" band between the intro and News. The email goes through
+  encode_email like the contact links.
 {% endcomment %}
 {% assign p = site.data.profile %}
 {% if p.seeking %}
-<div class="seeking-note">
-  <p>🎓 <strong>{% include t.html en=p.seeking zh=p.seeking_zh %}</strong><br>{% include t.html en=p.seeking_detail zh=p.seeking_detail_zh %}</p>
-  <p>💬 {% include t.html en=p.seeking_contact zh=p.seeking_contact_zh %}</p>
-  <p>📮 <a href="mailto:{{ p.email | encode_email }}">{{ p.email | replace: '@', ' (at) ' }}</a></p>
+<div class="seeking-band">
+  <p><span aria-hidden="true">🎓</span><span><strong>{% include t.html en=p.seeking zh=p.seeking_zh %}</strong><br>{% include t.html en=p.seeking_detail zh=p.seeking_detail_zh %}</span></p>
+  <p><span aria-hidden="true">💬</span><span>{% include t.html en=p.seeking_contact zh=p.seeking_contact_zh %}</span></p>
+  <p><span aria-hidden="true">📮</span><a href="mailto:{{ p.email | encode_email }}">{{ p.email | replace: '@', ' (at) ' }}</a></p>
 </div>
 {% endif %}

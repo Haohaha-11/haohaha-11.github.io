@@ -6,6 +6,8 @@ num_selected: 10
 ---
 {% include widgets/profile_card.html %}
 
+{% include widgets/seeking_note.html %}
+
 {% if site.data.display.homepage.show_news %}
     {% assign count_news = site.news | size %}
     {% if count_news > 0 %}

@@ -22,10 +22,6 @@
             <p class="text-profile-bio">{% include t.html en=paragraph zh=paragraph_zh %}</p>
             {% endfor %}
             {% include widgets/contact_links.html %}
-            <!-- 窄屏下头像列隐藏，求学意向改放在这里 -->
-            <div class="d-md-none">
-              {% include widgets/seeking_note.html %}
-            </div>
           </div>
           {% if site.data.profile.show_portrait %}
           <div class="col-md-auto d-none d-md-block text-center">
@@ -39,7 +35,6 @@
                 title="{{ site.data.profile.portrait_caption }}"
               >
             </figure>
-            {% include widgets/seeking_note.html %}
           </div>
           {% endif %}
         </div>

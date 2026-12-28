@@ -20,7 +20,7 @@ positions:
 positions_zh:
   - '<a href="https://www.uestc.edu.cn/" target="_blank">电子科技大学</a>英才实验学院大三，数理基础科学，人工智能方向'
   - '北京大学 HMI Lab 科研实习生，导师<a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank">仉尚航</a>老师'
-# 头像和联系图标下方的求学意向（窄屏时放在简介下方），见 widgets/seeking_note.html
+# 简介和 News 之间的求学意向一栏，见 widgets/seeking_note.html
 seeking: "Seeking PhD positions"
 seeking_detail: "Fall 2028, direct entry"
 seeking_contact: "Happy to chat about research ideas, PhD positions, or collaborations."
@@ -29,13 +29,13 @@ seeking_detail_zh: "2028 年秋季入学，直博"
 seeking_contact_zh: "欢迎来聊研究想法、读博机会或合作。"
 
 # 简介：lead 是贯穿所有工作的问题，bio 点名代表作并给链接，院系和导师写在 positions 里，不重复
-lead: "What should a model keep from what it sees, and how should it get that back when it needs it?"
-lead_zh: "模型该从看到的东西里留下什么，需要时又怎么取回来？"
+lead: "What should an intelligent system remember, and how should it find that again when it needs it?"
+lead_zh: "一个智能系统该记住什么，需要时又怎么取回来？"
 bio:
-  - 'I work on <strong>memory in multimodal models and world models</strong>. <a href="https://arxiv.org/abs/2610.05097" target="_blank">ReMAP</a>, accepted to ICLR 2027, gives reasoning models a latent visual memory, so that long chains of thought stay tied to the image. <a href="https://evophys.com/models/phystory/" target="_blank">PhyStory</a>, a 5B egocentric world model I helped build as a core contributor, remembers what hands have changed. <a href="https://arxiv.org/abs/2612.28941" target="_blank">LotusTea-Bench</a> asks whether video world models remember such changes at all.'
+  - 'I study <strong>memory</strong>: how a model selects what matters, compresses it, and puts it to use later. The question has taken me across several areas. For reasoning models there is <a href="https://arxiv.org/abs/2610.05097" target="_blank">ReMAP</a>, accepted to ICLR 2027. For world models there is <a href="https://evophys.com/models/phystory/" target="_blank">PhyStory</a>, which I worked on as a core contributor, and <a href="https://arxiv.org/abs/2612.28941" target="_blank">LotusTea-Bench</a>, which tests what such models remember. I also care about how we evaluate agents, and I am a co-first author of <a href="https://arxiv.org/abs/2612.25717" target="_blank">RoboQuiz</a>.'
   - 'Since 2025 I have also worked with <a href="https://liangjiandeng.github.io/" target="_blank">Prof. Liang-Jian Deng</a> at UESTC on computational pathology and image compression. One belief runs through all of it: <span class="term term-key">compression is intelligence</span>.'
 bio_zh:
-  - '我做<strong>多模态模型和世界模型的记忆</strong>。<a href="https://arxiv.org/abs/2610.05097" target="_blank">ReMAP</a> 已被 ICLR 2027 接收，给推理模型加上潜在视觉记忆，让长推理不脱离图像。<a href="https://evophys.com/models/phystory/" target="_blank">PhyStory</a> 是一个 5B 第一视角世界模型，能记住手改变过什么，我是核心贡献者之一。<a href="https://arxiv.org/abs/2612.28941" target="_blank">LotusTea-Bench</a> 考的是，视频世界模型到底记不记得这些改变。'
+  - '我研究<strong>记忆</strong>：模型怎么选出要紧的东西，压缩下来，再在需要时用起来。这个问题带我走过几个方向。推理模型方面有 <a href="https://arxiv.org/abs/2610.05097" target="_blank">ReMAP</a>，已被 ICLR 2027 接收。世界模型方面有 <a href="https://evophys.com/models/phystory/" target="_blank">PhyStory</a>，我是核心贡献者之一；还有 <a href="https://arxiv.org/abs/2612.28941" target="_blank">LotusTea-Bench</a>，考的是世界模型到底记得什么。我也关心怎么评测智能体，是 <a href="https://arxiv.org/abs/2612.25717" target="_blank">RoboQuiz</a> 的共同第一作者。'
   - '2025 年起，我也在电子科技大学跟着<a href="https://liangjiandeng.github.io/" target="_blank">邓良剑</a>老师做计算病理和图像压缩。这些工作背后是同一个信念：<span class="term term-key">压缩即智能</span>。'
 
 show_portrait: true

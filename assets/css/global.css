@@ -342,36 +342,6 @@ body::after {
     color: #3d4f63 !important;
 }
 
-/* ---------- "Seeking PhD" note under the portrait and icons ---------- */
-.seeking-note {
-    max-width: 13rem;
-    margin: 1rem auto 0;
-    text-align: left;
-    font-size: .82rem;
-    line-height: 1.45;
-    color: #495057;
-}
-
-/* hanging indent: wrapped lines align with the text after the emoji */
-.seeking-note p {
-    margin-bottom: .45rem;
-    padding-left: 1.45em;
-    text-indent: -1.45em;
-}
-
-.seeking-note strong {
-    color: var(--accent);
-}
-
-.seeking-note a {
-    word-break: break-word;
-}
-
-.d-md-none .seeking-note {
-    max-width: none;
-    margin: .8rem 0 0;
-}
-
 .text-profile-bio {
     line-height: 1.7;
 }
@@ -811,10 +781,6 @@ small {
     font-size: 80%;
 }
 
-.seeking-note {
-    font-size: .9rem;
-}
-
 .pub-badge,
 .project-tag {
     font-size: .82rem;
@@ -970,5 +936,32 @@ html:not([data-lang="zh"]) .l-zh {
 
     .lead-question {
         font-size: 1.25rem;
+    }
+}
+
+/* ---------- "Seeking PhD" band above News ---------- */
+.seeking-band {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: .6rem 3rem;
+    margin: .5rem 0 2.5rem;
+    padding: .95rem 1rem;
+    background: rgba(200, 100, 63, .09);
+}
+
+.seeking-band p {
+    display: flex;
+    gap: .6rem;
+    margin: 0;
+}
+
+.seeking-band strong {
+    color: var(--accent);
+}
+
+@media (max-width: 991.98px) {
+    .seeking-band {
+        grid-template-columns: 1fr;
     }
 }

@@ -6,10 +6,10 @@ threads:
     desc: What a long-horizon world model should remember, in what form, and how to bring it back so that the world stays consistent.
     desc_zh: 长时程世界模型该记住什么，用什么形式记，又怎么取回来，让生成的世界前后一致。
     works: '<a href="#work-phystory">PhyStory</a>, <a href="#work-lotustea-bench">LotusTea-Bench</a>'
-  - name: Visual memory for reasoning
-    name_zh: 推理中的视觉记忆
-    desc: Keeping long multimodal reasoning grounded in the image, with latent memories and a learned policy for when to look back.
-    desc_zh: 用潜在记忆和学出来的回看策略，让多模态长推理始终扎根于图像。
+  - name: Memory for reasoning
+    name_zh: 推理中的记忆
+    desc: Long reasoning loses track of its evidence. A compact memory, and a learned policy for when to return to it, keep it grounded.
+    desc_zh: 推理越长，越容易丢掉依据。给模型一份紧凑的记忆，再让它学会什么时候回头看。
     works: '<a href="#work-remap">ReMAP</a>'
   - name: Selection and compression
     name_zh: 选择与压缩
@@ -20,12 +20,12 @@ threads:
 reflection: >-
   In my first year, <span class="term">convolutional networks</span> showed me that a neural network is, at heart, a form of compression.
   Pathology images and <span class="term">attention</span> taught me that compressing well means deciding what to keep.
-  Latent visual memory then asked me to select, compress, and use the memory, all at the same time.
+  Building latent memory then asked me to select, compress, and use the memory, all at the same time.
   I now meet the same idea in <span class="term">cognitive maps</span> from cognitive science, in <span class="term">Kimi K3's KDA</span>, which folds an ever-growing context
   into a fixed-size state, and in <span class="term">DeepSeek</span>, which compresses attention, the KV cache, and layers at once.
   Together they point to a <span class="term">path beyond scale</span>: not only making models bigger, but teaching them to compress better.
   That is the direction I hope to pursue in my PhD.
-reflection_zh: '大一时，<span class="term">卷积网络</span>让我意识到，神经网络本质上就是一种压缩。病理图像和<span class="term">注意力机制</span>又让我明白，压缩得好，关键在决定留下什么。到了潜在视觉记忆，选择、压缩、用好记忆，三件事要同时做到。现在我在别处也不断遇到同一个想法：认知科学里的<span class="term">认知地图</span>；<span class="term">Kimi K3 的 KDA</span>，把不断变长的上下文压进固定大小的状态；还有 <span class="term">DeepSeek</span>，同时压缩注意力、KV cache 和层。它们一起指向<span class="term">规模之外的一条路</span>：除了把模型做大，还要教会它更好地压缩。这是我读博想走的方向。'
+reflection_zh: '大一时，<span class="term">卷积网络</span>让我意识到，神经网络本质上就是一种压缩。病理图像和<span class="term">注意力机制</span>又让我明白，压缩得好，关键在决定留下什么。做潜在记忆时，选择、压缩、用好记忆，三件事要同时做到。现在我在别处也不断遇到同一个想法：认知科学里的<span class="term">认知地图</span>；<span class="term">Kimi K3 的 KDA</span>，把不断变长的上下文压进固定大小的状态；还有 <span class="term">DeepSeek</span>，同时压缩注意力、KV cache 和层。它们一起指向<span class="term">规模之外的一条路</span>：除了把模型做大，还要教会它更好地压缩。这是我读博想走的方向。'
 
 # "Beyond papers" card: label + text
 beyond:
